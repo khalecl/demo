@@ -11,9 +11,12 @@ live readings against the values the physics expects. When a fault grows, the ce
 |---|---|
 | `index.html` | The page: 3D view, Live / Documents / Work history / Energy tabs, replay controls |
 | `assets/model.bin` | 3D model (GLB), encrypted |
-| `assets/run.bin` | Recorded 4-hour simulated run (salt build-up on DEMO-FC-02), encrypted |
+| `assets/run.bin` | Seven recorded 4-hour situations (healthy + each fault) with the detector's alerts, encrypted |
 | `sim/config.py` | Every assumed number, each marked ASSUMED |
 | `sim/simulator.py` | Python plant + SCADA simulator, one reading per second, five faults |
+| `backend/detector.py` | Detector: physics expected values, 10-minute persistence, cause from the pattern, confidence, energy |
+| `backend/app.py`, `backend/db.py` | FastAPI + SQLite back end (assets, readings, documents, work_orders, alerts; spares). Read-only towards the plant |
+| `backend/test_detector.py`, `TEST_REPORT.md` | Step 3 test: each fault 20 times + healthy 20 times; true results |
 | `tools/` | Build scripts: scene generator, GLB export (need Patent2GLB), run recorder, asset encryption |
 
 ## Protection
@@ -27,12 +30,26 @@ This is strong deterrence, not absolute protection: anything a browser can show,
 (for example by reading the decrypted model from the browser's memory on the real site). For stronger control, the data
 must come from a server that checks who is asking.
 
+## What you see in 3D
+- Tank colour: green healthy, amber "watch" (twin not sure yet), red fault. A label over each cell names the problem.
+- Rotor speed follows the measured speed (belt slip shown 3x larger). Salt crust grows on the rotor; a worn rotor
+  shrinks and turns rust-coloured; a damaged bearing glows hot; high vibration shakes the drive; a suspect sensor blinks.
+- Part labels (switch them off in the legend) show live values on the motor, rotor, bearing, sensor and level transmitter.
+
+## Run the back end (optional; the page does not need it)
+```
+cd backend && pip install -r requirements.txt && uvicorn app:app --port 8000
+```
+Endpoints: `/api/assets`, `/api/assets/{tag}`, `/api/readings/{tag}`, `/api/alerts`, `/api/work_requests/draft` (returns a draft, sends nothing),
+`/api/trainer/fault` and `/api/trainer/speed/{x}` (simulator only).
+
 ## Rebuild the assets
 ```
-python3 tools/record_run.py /tmp/run.json
-python3 tools/encrypt_assets.py path/to/flotation_line.glb /tmp/run.json
+python3 tools/record_run.py /tmp/run.json.gz
+python3 tools/encrypt_assets.py path/to/flotation_line.glb /tmp/run.json.gz
+python3 backend/test_detector.py; MISMATCH=1 python3 backend/test_detector.py
 ```
 
 ## Status
-Step 1 (3D model) and Step 2 (simulator) done. The health colours use a simple preview rule.
-Next: Step 3 detector and test report, Step 4 full page (alert card, "Draft work request", trainer panel), Step 5 guide.
+Steps 1–3 done (3D model, simulator, detector + back end + test report). The page already has the alert card,
+"Draft work request" and a situation picker. Next: Step 4 polish (hidden trainer panel, live mode against the back end), Step 5 guide.

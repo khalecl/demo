@@ -60,3 +60,19 @@ FAULT_FULL = {             # ASSUMED size of each fault when fully grown
     'bearing': 1.0,        # bearing damage index 0..1 (adds friction heat and vibration)
     'sensor_drift': 0.15,  # drifting sensor: +15 % of reading at full size
 }
+
+# =====================  STEP 3: DETECTOR AND ENERGY  =====================
+EWMA_S = 300.0             # ASSUMED smoothing time of the residuals, s (5 min)
+HOLD_S = 600.0             # ASSUMED a difference must stay high this long before an alert, s (10 min)
+CLEAR_S = 900.0            # ASSUMED an alert clears after the difference stays low this long, s
+LIMITS = {                 # ASSUMED alarm limits on the smoothed difference (reading - expected)
+    'motor_kw_frac': 0.04,  # 4 % of expected power
+    'rotor_rpm': -2.0,      # 2 rpm below expected speed
+    'bearing_c': 4.0,       # 4 degC above expected bearing temperature
+    'vib_mm_s': 0.6}        # 0.6 mm/s above expected vibration
+EVIDENCE = {'vib_mm_s': 0.30, 'rotor_rpm': 0.8, 'bearing_c': 3.0}   # ASSUMED smaller differences used only to name the cause
+# (v2, after the first test: vibration 0.15 -> 0.30 mm/s and temperature 1.5 -> 3.0 degC, to stay above normal model error)
+FROZEN_WINDOW_S = 120      # ASSUMED window for the frozen-sensor check, s
+FROZEN_STD = 0.25          # ASSUMED a sensor is frozen if its spread falls below this share of its normal noise
+FROZEN_HOLD_S = 300        # ASSUMED
+TARIFF = 0.10              # ASSUMED electricity price, USD per kWh

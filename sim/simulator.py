@@ -17,7 +17,7 @@ def physics(feed_tph, faults=None):
     """Steady healthy (or faulty) drive values. Shared with the detector: the 'expected' model is physics(feed, None)."""
     f = faults or {}
     D = C.ROTOR_DIAMETER * (1 + f.get('salt', 0) - f.get('wear', 0))
-    Np = C.POWER_NUMBER * (1 + 0.04 * f.get('salt', 0) / C.FAULT_FULL['salt'])   # rough salt crust adds about 4 % drag
+    Np = C.POWER_NUMBER * (1 + 0.04 * f.get('salt', 0) / C.FAULT_FULL['salt']) * (1 + f.get('np_err', 0))   # np_err: plant differs from the model   # rough salt crust adds about 4 % drag
     belt_slip = C.BELT_SLIP + f.get('belt', 0)
     fric_kw = 0.6 * f.get('bearing', 0)                                               # extra bearing friction, kW
     # solve motor slip and power together (slip grows with load); a few fixed-point steps are enough
@@ -31,9 +31,10 @@ def physics(feed_tph, faults=None):
         s = C.MOTOR_SLIP_RATED * p_motor_out / C.MOTOR_KW
     p_elec = p_motor_out / C.MOTOR_EFF
     n_ref = C.SYNC_RPM * (1 - C.MOTOR_SLIP_RATED * 0.7) * RATIO * (1 - C.BELT_SLIP)
-    t_rise = C.BEARING_RISE_C * (n_rotor / n_ref) + 30.0 * f.get('bearing', 0)
+    t_rise = C.BEARING_RISE_C * (n_rotor / n_ref) + 30.0 * f.get('bearing', 0) + f.get('t_err', 0)
     imbalance = f.get('salt', 0) / C.FAULT_FULL['salt'] * 1.6 + f.get('wear', 0) / C.FAULT_FULL['wear'] * 0.5
     vib = C.VIB_BASE * (n_rotor / n_ref) ** 2 * (1 + imbalance) + 5.0 * f.get('bearing', 0) ** 1.5 + 0.6 * f.get('belt', 0) / C.FAULT_FULL['belt']
+    vib *= 1 + f.get('vib_err', 0)
     return {'motor_kw': p_elec, 'rotor_rpm': n_rotor, 'bearing_rise': t_rise, 'vib_mm_s': vib}
 
 
@@ -69,6 +70,10 @@ class Plant:
         self.plan = []        # (tag, kind, start_s, sensor)
         A = C.CELL_LENGTH * C.TANK_WIDTH * 3                              # whole bank plan area, m2
         self.area = A
+
+    def mismatch(self, rng):
+        """Make each cell differ a little from the model, as a real plant does (used in the harder test)."""
+        for c in self.cells.values(): c.faults.update({'np_err': rng.uniform(-0.03, 0.03), 'vib_err': rng.uniform(-0.1, 0.1), 't_err': rng.uniform(-2, 2)})
 
     def add_fault(self, tag, kind, start, sensor=None):
         self.plan.append((tag, kind, start, sensor))

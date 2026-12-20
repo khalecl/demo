@@ -1,0 +1,1922 @@
+[
+ {
+  "kind": "salt",
+  "seed": 1000,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.6,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1017,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.6,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1034,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.4,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1051,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.6,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1068,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.7,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1085,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.5,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1102,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.2,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1119,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.6,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1136,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.5,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1153,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.8,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1170,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.9,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1187,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.7,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1204,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.6,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1221,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.5,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1238,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.4,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1255,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.6,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1272,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.5,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1289,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.5,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1306,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.6,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "salt",
+  "seed": 1323,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 36.6,
+  "first_cause": "salt",
+  "confidence": 0.7,
+  "causes_shown": [
+   "salt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2009,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 34.0,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2026,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.9,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2043,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 34.0,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2060,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 34.0,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2077,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.9,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2094,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.8,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2111,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 34.2,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2128,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.9,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2145,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.8,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2162,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.8,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2179,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.8,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2196,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.9,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2213,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.9,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2230,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 34.2,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2247,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 34.1,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2264,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.9,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2281,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 34.0,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2298,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 34.0,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2315,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.8,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "wear",
+  "seed": 2332,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 34.0,
+  "first_cause": "wear",
+  "confidence": 0.55,
+  "causes_shown": [
+   "wear"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3018,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.7,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3035,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.8,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3052,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.5,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3069,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.8,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3086,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.5,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3103,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.6,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3120,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.9,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3137,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.5,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3154,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.6,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3171,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.7,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3188,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.5,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3205,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 34.0,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3222,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.7,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3239,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.5,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3256,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.5,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3273,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.9,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3290,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.4,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3307,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.7,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3324,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.8,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "belt",
+  "seed": 3341,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 33.6,
+  "first_cause": "belt",
+  "confidence": 0.7999999999999999,
+  "causes_shown": [
+   "belt"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4027,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.8,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4044,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.6,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4061,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.6,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4078,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.8,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4095,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.7,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4112,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.4,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4129,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.4,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4146,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.8,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4163,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.9,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4180,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.6,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4197,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.6,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4214,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.5,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4231,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.7,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4248,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.4,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4265,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.7,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4282,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.8,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4299,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.8,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4316,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.6,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4333,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.4,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "bearing",
+  "seed": 4350,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 58.6,
+  "first_cause": "bearing",
+  "confidence": 0.8,
+  "causes_shown": [
+   "bearing"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5036,
+  "cell": "DEMO-FC-01",
+  "sensor": "motor_kw",
+  "found": true,
+  "delay_min": 6.9,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5053,
+  "cell": "DEMO-FC-02",
+  "sensor": "rotor_rpm",
+  "found": true,
+  "delay_min": 6.9,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5070,
+  "cell": "DEMO-FC-03",
+  "sensor": "bearing_c",
+  "found": true,
+  "delay_min": 6.9,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5087,
+  "cell": "DEMO-FC-01",
+  "sensor": "vib_mm_s",
+  "found": true,
+  "delay_min": 6.9,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5104,
+  "cell": "DEMO-FC-02",
+  "sensor": "level_pct",
+  "found": true,
+  "delay_min": 7.0,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5121,
+  "cell": "DEMO-FC-03",
+  "sensor": "feed_tph",
+  "found": true,
+  "delay_min": 7.0,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5138,
+  "cell": "DEMO-FC-01",
+  "sensor": "motor_kw",
+  "found": true,
+  "delay_min": 6.9,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5155,
+  "cell": "DEMO-FC-02",
+  "sensor": "rotor_rpm",
+  "found": true,
+  "delay_min": 6.9,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5172,
+  "cell": "DEMO-FC-03",
+  "sensor": "bearing_c",
+  "found": true,
+  "delay_min": 6.8,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5189,
+  "cell": "DEMO-FC-01",
+  "sensor": "vib_mm_s",
+  "found": true,
+  "delay_min": 6.9,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5206,
+  "cell": "DEMO-FC-02",
+  "sensor": "level_pct",
+  "found": true,
+  "delay_min": 6.9,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5223,
+  "cell": "DEMO-FC-03",
+  "sensor": "feed_tph",
+  "found": true,
+  "delay_min": 7.0,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5240,
+  "cell": "DEMO-FC-01",
+  "sensor": "motor_kw",
+  "found": true,
+  "delay_min": 7.0,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5257,
+  "cell": "DEMO-FC-02",
+  "sensor": "rotor_rpm",
+  "found": true,
+  "delay_min": 6.8,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5274,
+  "cell": "DEMO-FC-03",
+  "sensor": "bearing_c",
+  "found": true,
+  "delay_min": 6.9,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5291,
+  "cell": "DEMO-FC-01",
+  "sensor": "vib_mm_s",
+  "found": true,
+  "delay_min": 7.0,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5308,
+  "cell": "DEMO-FC-02",
+  "sensor": "level_pct",
+  "found": true,
+  "delay_min": 6.9,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5325,
+  "cell": "DEMO-FC-03",
+  "sensor": "feed_tph",
+  "found": true,
+  "delay_min": 6.9,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5342,
+  "cell": "DEMO-FC-01",
+  "sensor": "motor_kw",
+  "found": true,
+  "delay_min": 6.8,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_frozen",
+  "seed": 5359,
+  "cell": "DEMO-FC-02",
+  "sensor": "rotor_rpm",
+  "found": true,
+  "delay_min": 6.9,
+  "first_cause": "sensor_frozen",
+  "confidence": 0.9,
+  "causes_shown": [
+   "sensor_frozen"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6045,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 63.2,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6062,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 63.4,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6079,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 63.0,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6096,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 62.7,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6113,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 62.9,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6130,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 63.0,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6147,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 63.5,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6164,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 63.2,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6181,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 62.7,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6198,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 63.6,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6215,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 62.9,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6232,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 63.1,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6249,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 62.8,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6266,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 62.8,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6283,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 62.5,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6300,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 63.5,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6317,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 63.2,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6334,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": true,
+  "delay_min": 62.0,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6351,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": true,
+  "delay_min": 63.1,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "sensor_drift",
+  "seed": 6368,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": true,
+  "delay_min": 62.6,
+  "first_cause": "sensor_drift",
+  "confidence": 0.55,
+  "causes_shown": [
+   "sensor_drift"
+  ],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7054,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7071,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7088,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7105,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7122,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7139,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7156,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7173,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7190,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7207,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7224,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7241,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7258,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7275,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7292,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7309,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7326,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7343,
+  "cell": "DEMO-FC-03",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7360,
+  "cell": "DEMO-FC-01",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ },
+ {
+  "kind": "healthy",
+  "seed": 7377,
+  "cell": "DEMO-FC-02",
+  "sensor": null,
+  "found": false,
+  "delay_min": null,
+  "first_cause": null,
+  "confidence": null,
+  "causes_shown": [],
+  "false_alarms": 0
+ }
+]

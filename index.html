@@ -18,7 +18,7 @@
   header h1 { font-size:16px; margin:0; }
   header .by { font-size:12px; color:var(--muted); }
   main { display:flex; height:calc(100% - 118px); }
-  #view { position:relative; flex:1.4; min-width:0; background:#1f2937; }
+  #view { position:relative; flex:1.4; min-width:0; background:#1f2937; overflow:hidden; }
   #view canvas { display:block; width:100%; height:100%; }
   #wm { position:absolute; inset:0; pointer-events:none; display:flex; align-items:center; justify-content:center; overflow:hidden; }
   #wm span { transform:rotate(-24deg); font-size:min(6vw,54px); font-weight:800; color:rgba(255,255,255,.07); white-space:nowrap; user-select:none; }
@@ -41,6 +41,21 @@
   #lock { position:fixed; inset:0; background:#111827; color:#f9fafb; display:none; align-items:center; justify-content:center; text-align:center; padding:24px; z-index:9; }
   #lock h2 { margin:0 0 8px; }
   #load { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#e5e7eb; }
+  .lbl { font:600 11px system-ui,sans-serif; color:#111827; background:rgba(255,255,255,.88); padding:2px 6px; border-radius:5px; white-space:nowrap; pointer-events:none; border-left:3px solid #374151; }
+  .lbl small { font-weight:400; color:#374151; }
+  .cl { font:700 12px system-ui,sans-serif; color:#fff; padding:3px 8px; border-radius:6px; white-space:nowrap; pointer-events:none; box-shadow:0 1px 4px rgba(0,0,0,.4); }
+  .blink { animation: bl 0.8s steps(2) infinite; border-left-color:#c026d3 !important; }
+  @keyframes bl { 50% { opacity:.25; } }
+  #alert h3 { margin:0 0 4px; font-size:14px; } #alert p { margin:4px 0; } #alert .conf { font-weight:600; }
+  #alert button, #wr button { margin-top:6px; padding:6px 10px; border:1px solid #374151; background:#374151; color:#fff; border-radius:6px; cursor:pointer; font:inherit; }
+  #wr { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; z-index:30; }
+  #wr form { background:#fff; padding:16px; border-radius:10px; width:min(520px,94vw); display:grid; gap:8px; }
+  #wr label { font-size:12px; color:var(--muted); display:grid; gap:2px; } #wr input, #wr textarea, #wr select { font:inherit; padding:6px; border:1px solid var(--line); border-radius:6px; }
+  #wr .row { display:flex; gap:8px; justify-content:flex-end; } #wr button.sec { background:#fff; color:#374151; }
+  #sitbar { display:flex; gap:8px; align-items:center; padding:8px 14px; border-bottom:1px solid var(--line); font-size:12px; flex-wrap:wrap; }
+  #sitbar select { font:inherit; padding:3px; }
+  #legend { position:absolute; right:10px; top:10px; color:#e5e7eb; font-size:11px; background:rgba(0,0,0,.4); padding:6px 8px; border-radius:6px; line-height:1.6; }
+  #legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
   @media (max-width: 800px) { main { flex-direction:column; height:auto; } #view { height:52vh; flex:none; } aside { max-width:none; min-width:0; border-left:0; } }
 </style>
 </head>
@@ -51,8 +66,9 @@
   <div class="by" id="clock">t = 0:00:00</div>
 </header>
 <main>
-  <section id="view"><div id="load">Loading licensed demo…</div><div id="wm"><span>Demo by Dr. Khaled Diab · © 2026</span></div><div id="hint">Click a cell · drag to turn · pinch or wheel to zoom</div></section>
+  <section id="view"><div id="load">Loading licensed demo…</div><div id="wm"><span>Demo by Dr. Khaled Diab · © 2026</span></div><div id="hint">Click a cell · drag to turn · pinch or wheel to zoom · movements of faults are exaggerated so you can see them</div><div id="legend"><i style="background:#16a34a"></i>Healthy<br><i style="background:#d97706"></i>Watch (twin not sure yet)<br><i style="background:#dc2626"></i>Fault<br><label><input type="checkbox" id="showlbl" checked> Part labels</label></div></section>
   <aside>
+    <div id="sitbar"><b>Situation</b><select id="sit"></select><span class="by">(trainer: pick what happens in the simulated plant)</span></div>
     <div class="cellhead"><b id="ctag">DEMO-FC-02</b><span class="badge" id="cbadge" style="background:var(--green)">Healthy</span></div>
     <div id="alert"></div>
     <nav><button class="on" data-t="live">Live</button><button data-t="docs">Documents</button><button data-t="work">Work history</button><button data-t="energy">Energy</button></nav>
@@ -61,6 +77,12 @@
   </aside>
 </main>
 <footer>© 2026 Dr. Khaled Diab · All rights reserved · Licensed demo — runs only at khalecl.github.io/demo</footer>
+<div id="wr"><form onsubmit="return false"><b>Draft work request — for a person to approve</b>
+  <label>Asset tag<input id="wr_tag" readonly></label><label>Title<input id="wr_title"></label>
+  <label>What the twin found<textarea id="wr_detail" rows="5"></textarea></label>
+  <label>Suggested action<textarea id="wr_action" rows="2"></textarea></label>
+  <label>Priority<select id="wr_pri"><option>Normal</option><option>High</option><option>Low</option></select></label>
+  <div id="wr_msg" class="by"></div><div class="row"><button class="sec" id="wr_cancel" type="button">Cancel</button><button id="wr_save" type="button">Save draft (nothing is sent)</button></div></form></div>
 <div id="lock"><div><h2>Licensed demo</h2><p>This Digital Twin demo is licensed to run only at<br><b>https://khalecl.github.io/demo/</b></p><p>© 2026 Dr. Khaled Diab · All rights reserved</p></div></div>
 
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
@@ -73,6 +95,7 @@ if (location.origin !== ORIGIN || !location.pathname.startsWith(PATH) || window.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 // key comes from the page's own address: a copy on any other site cannot decrypt the files
 async function open(url) {
@@ -81,79 +104,162 @@ async function open(url) {
   const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: new TextEncoder().encode('KD-flotation-twin-2026'), iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
   try { return await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12), additionalData: new TextEncoder().encode('Dr. Khaled Diab') }, key, raw.slice(12)); } catch (e) { lock(); }
 }
+const gunzip = async (buf) => new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
 
-const view = document.getElementById('view');
+const $ = (id) => document.getElementById(id);
+const view = $('view');
 const R = new THREE.WebGLRenderer({ antialias: true }); R.setPixelRatio(Math.min(2, devicePixelRatio)); view.prepend(R.domElement);
+const L2 = new CSS2DRenderer(); L2.domElement.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1'; view.appendChild(L2.domElement);
 const S = new THREE.Scene(); S.background = new THREE.Color(0x1f2937);
 S.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.1)); const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(8, 14, 10); S.add(sun);
 const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 200); cam.position.set(11, 9, 16);
 const ctl = new OrbitControls(cam, R.domElement); ctl.target.set(0, 2.2, 0); ctl.enableDamping = true;
-const size = () => { const w = view.clientWidth, h = view.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+const size = () => { const w = view.clientWidth, h = view.clientHeight; R.setSize(w, h, false); L2.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); };
 addEventListener('resize', size); size();
 
 const [glb, runBuf] = await Promise.all([open('assets/model.bin'), open('assets/run.bin')]);
-const run = JSON.parse(new TextDecoder().decode(runBuf));
-document.getElementById('load').remove();
+const run = JSON.parse(await gunzip(runBuf));
+$('load').remove();
 const gltf = await new Promise((ok, no) => new GLTFLoader().parse(glb, '', ok, no));
-S.add(gltf.scene);
-const mixer = new THREE.AnimationMixer(gltf.scene); gltf.animations.forEach((a) => mixer.clipAction(a).play());
+const M = gltf.scene; S.add(M);
+const node = (n) => M.getObjectByName(n) || M.getObjectByName(n.replace('/', ''));   // three.js strips '/' from node names
+const TAGS = run.tags;
 
-// cells: tint the tank walls by health
-const cells = {}; run.tags.forEach((t) => { const n = gltf.scene.getObjectByName(t); const tank = gltf.scene.getObjectByName(t + '/tank') || gltf.scene.getObjectByName(t + 'tank'); const mats = [];   /* three.js strips '/' from node names */
-  tank && tank.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); mats.push(o.material); } }); cells[t] = { node: n, mats }; });
-const COL = { ok: 0x16a34a, warn: 0xd97706, bad: 0xdc2626 };
+// ---------- animation: one clip per cell for the rotor side and one for the motor side ----------
+const mixer = new THREE.AnimationMixer(M), groups = {};
+const ownerOf = (o) => { let tag = null, side = 'misc'; for (let x = o; x; x = x.parent) { const m = /^(DEMO-FC-0\d)(rotor|shaft|belt|motor)?$/.exec(x.name || ''); if (m) { tag = m[1]; side = m[2] === 'belt' || m[2] === 'motor' ? 'drive' : 'rotor'; break; } }
+  if (/driven_pulley/.test(o.name)) side = 'rotor'; return tag ? tag + ':' + side : 'misc'; };
+gltf.animations.forEach((clip) => clip.tracks.forEach((tr) => { const nn = THREE.PropertyBinding.parseTrackName(tr.name).nodeName, o = M.getObjectByName(nn); const g = o ? ownerOf(o) : 'misc'; (groups[g] ||= []).push(tr); }));
+const actions = {}; for (const [g, tr] of Object.entries(groups)) { const a = mixer.clipAction(new THREE.AnimationClip(g, gltf.animations[0].duration, tr)); a.play(); actions[g] = a; }
+
+// ---------- per-cell effects ----------
+const C = {};
+const cloneMats = (root) => { const ms = []; root && root.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.userData.base = o.material.color.clone(); ms.push(o.material); } }); return ms; };
+const saltMat = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 1 });
+for (const t of TAGS) {
+  const c = (C[t] = { tank: cloneMats(node(t + '/tank')), rotor: node(t + '/rotor'), bearing: cloneMats(node(t + '/bearing')), belt: cloneMats(node(t + '/belt')),
+    shake: [t + '/support', t + '/bearing', t + '/motor', t + '/belt', t + '/bearing_sensor'].map(node).filter(Boolean) });
+  c.shake.forEach((o) => (o.userData.p0 = o.position.clone()));
+  c.rotorMats = cloneMats(c.rotor); c.rotorS0 = c.rotor.scale.clone();
+  // salt crust: lumps on the rotor that appear one by one as the fault grows
+  const crust = new THREE.Group(); crust.name = 'salt crust'; c.rotor.add(crust); c.lumps = [];
+  const bb = new THREE.Box3().setFromObject(c.rotor), sz = bb.getSize(new THREE.Vector3()), Rr = Math.max(sz.x, sz.z) / 2 / c.rotor.getWorldScale(new THREE.Vector3()).x;
+  for (let i = 0; i < 160; i++) { const a = Math.random() * Math.PI * 2, r = Rr * (0.55 + Math.random() * 0.5), y = (Math.random() - 0.5) * sz.y * 0.95;
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.025 + Math.random() * 0.035, 0), saltMat); m.position.set(r * Math.cos(a), y, r * Math.sin(a)); m.userData.at = Math.random(); m.visible = false; crust.add(m); c.lumps.push(m); }
+}
+
+// ---------- labels ----------
+const mkLabel = (html, cls, obj, dy, always) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; const L = new CSS2DObject(d);
+  const bb = new THREE.Box3().setFromObject(obj), top = new THREE.Vector3((bb.min.x + bb.max.x) / 2, bb.max.y + (dy || 0), (bb.min.z + bb.max.z) / 2); obj.worldToLocal(top); L.position.copy(top); obj.add(L); L.userData.always = always; return L; };
+const LBL = {};
+for (const t of TAGS) {
+  const c = C[t]; c.head = mkLabel(t, 'cl', node(t), 0.4, true);
+  c.parts = {
+    motor: mkLabel('Motor', 'lbl', node(t + '/motor'), 0.1), belt: mkLabel('V-belt drive', 'lbl', node(t + '/belt'), 0.15),
+    bearing: mkLabel('Bearing housing', 'lbl', node(t + '/bearing'), -0.5), sensor: mkLabel('Bearing sensor', 'lbl', node(t + '/bearing_sensor'), -0.35),
+    rotor: mkLabel('Rotor', 'lbl', c.rotor, -0.1), stator: mkLabel('Stator (perforated ring)', 'lbl', node(t + '/stator'), -0.75),
+    launder: mkLabel('Froth launder', 'lbl', node(t + '/launder'), 0.05), pulp: mkLabel('Pulp + froth', 'lbl', node(t + '/pulp'), -1.0),
+    level: mkLabel('Level transmitter', 'lbl', node(t + '/level'), 0.05) };
+}
+LBL.feed = mkLabel('Feed box <small>pulp in</small>', 'lbl', node('DEMO-FEED'), 0.1, true);
+LBL.disch = mkLabel('Discharge box <small>dart valve sets the level</small>', 'lbl', node('DEMO-DISCH'), 0.6, true);
+LBL.plc = mkLabel('PLC panel <small>(source of the readings)</small>', 'lbl', node('DEMO-PLC-01'), 0.1, true);
+
+// ---------- picking ----------
 const ray = new THREE.Raycaster(), m2 = new THREE.Vector2(); let sel = 'DEMO-FC-02', down = null;
 R.domElement.addEventListener('pointerdown', (e) => (down = [e.clientX, e.clientY]));
 R.domElement.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const r = R.domElement.getBoundingClientRect();
   m2.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(m2, cam);
-  for (const h of ray.intersectObjects(gltf.scene.children, true)) { let o = h.object; while (o && !(o.name in cells)) o = o.parent; if (o) { sel = o.name; draw(true); break; } } });
+  for (const h of ray.intersectObjects(M.children, true)) { for (let o = h.object; o; o = o.parent) { const m = /^(DEMO-FC-0\d)/.exec(o.name || ''); if (m) { sel = m[1]; draw(true); return; } } } });
 
-// replay
-const byTag = {}; run.rows.forEach((r) => (byTag[r.tag] ||= []).push(r)); const N = byTag[sel].length, STEP = run.step_s;
-let idx = 0, acc = 0, playing = true; const seek = document.getElementById('seek'); seek.max = N - 1;
+// ---------- data ----------
+const K = run.keys, IX = Object.fromEntries(K.map((k, i) => [k, i])), EXP = { motor_kw: 6, rotor_rpm: 7, bearing_c: 8, vib_mm_s: 9 }, AI = 10, SEV = 11, KPT = 12, XKWH = 13;
+const sitSel = $('sit'); run.situations.forEach((s, i) => sitSel.add(new Option(s.name + (s.tag ? ' — ' + s.tag : ''), i)));
+let sit = run.situations[1]; sitSel.value = 1;
+let N = sit.cells[TAGS[0]].length, idx = 0, acc = 0, playing = true; const STEP = run.step_s, seek = $('seek'); seek.max = N - 1;
+sitSel.onchange = () => { sit = run.situations[+sitSel.value]; idx = 0; if (sit.tag) sel = sit.tag; draw(true); };
 seek.oninput = () => { idx = +seek.value; draw(true); };
-document.getElementById('play').onclick = (e) => { playing = !playing; e.target.textContent = playing ? '⏸' : '▶'; };
+$('play').onclick = (e) => { playing = !playing; e.target.textContent = playing ? '⏸' : '▶'; };
+$('showlbl').onchange = () => draw(true);
+const alertOf = (t, i) => { const a = sit.cells[t][i][AI]; return a === null ? null : sit.alerts[a]; };
+const status = (t, i) => { const a = alertOf(t, i); return !a ? 'ok' : a.conf < 0.75 ? 'warn' : 'bad'; };
+const COL = { ok: 0x16a34a, warn: 0xd97706, bad: 0xdc2626 }, CSS = { ok: '#16a34a', warn: '#d97706', bad: '#dc2626' };
+const SENSOR_NODE = { vib_mm_s: 'sensor', bearing_c: 'sensor', motor_kw: 'motor', rotor_rpm: 'rotor', level_pct: 'level', feed_tph: 'level' };
 
-// preview health rule (Step 3 replaces this with the physics-based detector)
-function health(tag, i) {
-  const w = byTag[tag].slice(Math.max(0, i - 30), i + 1), mean = (f) => w.reduce((s, r) => s + f(r), 0) / w.length;
-  const dP = mean((r) => r.motor_kw / r.exp.motor_kw - 1), v = mean((r) => r.vib_mm_s), dT = mean((r) => r.bearing_c - r.exp.bearing_c);
-  if (v > 4.5 || Math.abs(dP) > 0.2 || dT > 15) return ['bad', dP, v, dT];
-  if (v > 2.8 || Math.abs(dP) > 0.08 || dT > 6) return ['warn', dP, v, dT];
-  return ['ok', dP, v, dT];
+function animateCells(time) {
+  for (const t of TAGS) {
+    const c = C[t], r = sit.cells[t][idx], sev = r[SEV], st = status(t, idx), a = alertOf(t, idx), kind = sit.tag === t ? sit.kind : null;
+    // speed: the rotor side follows the measured rotor speed; slip is shown 3x larger so it can be seen
+    const ratio = r[IX.rotor_rpm] / r[EXP.rotor_rpm], vis = 1 - 3 * (1 - ratio);
+    actions[t + ':rotor'] && (actions[t + ':rotor'].timeScale = Math.max(0.1, vis)); actions[t + ':drive'] && (actions[t + ':drive'].timeScale = 1);
+    c.tank.forEach((m) => m.color.setHex(COL[st]));
+    // salt: lumps appear on the rotor as the crust grows
+    c.lumps.forEach((l) => (l.visible = kind === 'salt' && l.userData.at < sev));
+    // wear: rotor shrinks and turns rusty (shrink exaggerated 4x)
+    const w = kind === 'wear' ? sev : 0; c.rotor.scale.set(c.rotorS0.x * (1 - 0.32 * w), c.rotorS0.y, c.rotorS0.z * (1 - 0.32 * w));
+    c.rotorMats.forEach((m) => m.color.copy(m.userData.base).lerp(new THREE.Color(0xd9631e), Math.min(1, 1.3 * w)));
+    // bearing: housing glows with the temperature above the model
+    const hot = Math.min(1, Math.max(0, (r[IX.bearing_c] - r[EXP.bearing_c]) / 25)); c.bearing.forEach((m) => { m.emissive = m.emissive || new THREE.Color(); m.emissive.setRGB(hot, 0.15 * hot, 0); m.emissiveIntensity = 1.4; });
+    // belt slip: belt flashes orange
+    const slip = kind === 'belt' ? sev : 0; c.belt.forEach((m) => { m.emissive.setRGB(slip * (0.6 + 0.4 * Math.sin(time * 14)), slip * 0.25, 0); });
+    // vibration: the drive shakes (movement exaggerated)
+    const amp = 0.01 * Math.max(0, r[IX.vib_mm_s] - 2.2);
+    c.shake.forEach((o, k) => o.position.set(o.userData.p0.x + amp * Math.sin(time * 37 + k), o.userData.p0.y + amp * 0.5 * Math.sin(time * 53 + k * 2), o.userData.p0.z + amp * Math.cos(time * 41 + k)));
+    // labels
+    const title = a ? a.title : 'Healthy';
+    c.head.element.style.background = CSS[st]; c.head.element.textContent = t + ' · ' + title;
+    const showParts = $('showlbl').checked && t === sel; Object.values(c.parts).forEach((L) => { L.visible = showParts; L.element.classList.remove('blink'); });
+    const P = c.parts, f1 = (x) => x.toFixed(1);
+    P.motor.element.innerHTML = 'Motor <small>' + f1(r[IX.motor_kw]) + ' kW (model ' + f1(r[EXP.motor_kw]) + ')</small>';
+    P.rotor.element.innerHTML = 'Rotor <small>' + f1(r[IX.rotor_rpm]) + ' rpm' + (kind === 'salt' && sev > 0.05 ? ' · salt crust' : kind === 'wear' && sev > 0.05 ? ' · worn' : '') + '</small>';
+    P.bearing.element.innerHTML = 'Bearing housing <small>' + f1(r[IX.bearing_c]) + ' °C</small>';
+    P.sensor.element.innerHTML = 'Bearing sensor <small>' + r[IX.vib_mm_s].toFixed(2) + ' mm/s</small>';
+    P.belt.element.innerHTML = 'V-belt drive' + (slip > 0.05 ? ' <small>· slipping</small>' : '');
+    P.level.element.innerHTML = 'Level transmitter <small>' + f1(r[IX.level_pct]) + ' %</small>';
+    if (a && a.cause.startsWith('sensor')) { const which = a.sensor || (sit.sensor || 'motor_kw'); const L = P[SENSOR_NODE[which]]; L.visible = true; L.element.classList.add('blink'); L.element.innerHTML += ' <small>· SENSOR SUSPECT</small>'; }
+  }
 }
+
 const SENS = [['motor_kw', 'Motor power', 'kW'], ['rotor_rpm', 'Rotor speed', 'rpm'], ['bearing_c', 'Bearing temperature', '°C'], ['vib_mm_s', 'Bearing vibration', 'mm/s'], ['level_pct', 'Cell level', '%'], ['feed_tph', 'Feed rate', 't/h']];
 let tabName = 'live';
 document.querySelectorAll('nav button').forEach((b) => (b.onclick = () => { document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x === b)); tabName = b.dataset.t; draw(true); }));
-const TABS = {
-  docs: '<p><b>Documents</b> (invented examples)</p><ul><li>DEMO-DS-001 Cell datasheet</li><li>DEMO-OM-014 Mechanism O&amp;M manual</li><li>DEMO-SP-220 Spare parts list</li></ul><p class="by">Connected to a document system in a real plant.</p>',
-  work: '<p><b>Work history</b> (invented examples)</p><ul><li>2026-09-14 Rotor inspected, light scale removed</li><li>2026-06-02 V-belts replaced (set of 4)</li><li>2026-02-20 Bearing regreased</li></ul>',
-  energy: '<p><b>Energy</b></p><p>kWh per tonne of feed and the cost of a fault come with Step 3.</p>' };
-function spark(cv, vals, exp, ys) {
+const DOCS = '<p><b>Documents</b> <span class="by">(invented examples; a document system in a real plant)</span></p><ul><li>DEMO-DS-001 Cell datasheet, rev B</li><li>DEMO-OM-014 Mechanism O&amp;M manual, rev C</li><li>DEMO-SP-220 Spare parts list, rev A</li><li>DEMO-PID-07 P&amp;ID sheet 7, rev 3</li></ul><p><b>Spares</b></p><ul><li>Rotor (rubber covered) — 1 in stock, 70 days lead time</li><li>V-belt set (4) — 6 in stock, 5 days</li><li>Bearing set, mechanism — 2 in stock, 21 days</li></ul>';
+const WORK = '<p><b>Work history</b> <span class="by">(invented examples; a maintenance system in a real plant)</span></p><ul><li>2026-09-14 Rotor inspection — light scale removed from rotor and disperser</li><li>2026-06-02 Belt replacement — V-belt set replaced, tension set</li><li>2026-02-20 Bearing lubrication — mechanism bearings regreased</li></ul>';
+function spark(cv, vals, exp) {
   const w = (cv.width = cv.clientWidth * 2), h = (cv.height = 124), c = cv.getContext('2d'); let lo = Infinity, hi = -Infinity;
   for (const a of [vals, exp]) if (a) a.forEach((v) => { lo = Math.min(lo, v); hi = Math.max(hi, v); }); const pad = (hi - lo) * 0.15 || 1; lo -= pad; hi += pad;
   const line = (a, col, dash) => { c.beginPath(); c.setLineDash(dash); c.strokeStyle = col; c.lineWidth = 2.4; a.forEach((v, i) => { const x = (i / (a.length - 1 || 1)) * w, y = h - ((v - lo) / (hi - lo)) * h; i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); };
   c.fillStyle = '#f3f4f6'; c.fillRect(0, 0, w, h); if (exp) line(exp, '#9ca3af', [8, 6]); line(vals, '#374151', []);
 }
+let lastAlertKey = null;
 function draw(full) {
-  const H = byTag[sel], r = H[idx], s = new Date(r.t * 1000).toISOString().slice(11, 19);
-  document.getElementById('clock').textContent = 't = ' + s + ' (simulated)'; seek.value = idx;
-  for (const t of run.tags) { const st = health(t, idx)[0]; cells[t].mats.forEach((m) => m.color.setHex(COL[st])); }
-  const [st, dP, v, dT] = health(sel, idx), b = document.getElementById('cbadge');
-  document.getElementById('ctag').textContent = sel; b.textContent = { ok: 'Healthy', warn: 'Watch', bad: 'Fault' }[st]; b.style.background = 'var(--' + { ok: 'green', warn: 'amber', bad: 'red' }[st] + ')';
-  const al = document.getElementById('alert'); al.style.display = st === 'ok' ? 'none' : 'block';
-  if (st !== 'ok') al.innerHTML = '<b>Possible ' + (dP > 0 && v > 2.5 ? 'salt build-up on the rotor' : dP < 0 && v > 2.2 ? 'rotor wear' : dT > 6 ? 'bearing damage' : 'drive problem') + '</b><br>Motor power ' + (dP * 100).toFixed(0) + ' % against expected, vibration ' + v.toFixed(1) + ' mm/s.<br><i>Preview rule. The full detector, confidence and "Draft work request" come in Steps 3–4.</i>';
-  const tab = document.getElementById('tab');
-  if (tabName !== 'live') { if (full) tab.innerHTML = TABS[tabName]; return; }
-  if (full || !tab.querySelector('canvas')) tab.innerHTML = SENS.map(([k, n, u]) => '<div class="chart"><div class="lab"><span>' + n + '</span><b id="v_' + k + '"></b></div><canvas id="c_' + k + '"></canvas></div>').join('') + '<p class="by">Dark line: reading. Dashed: expected from the physics with no fault. Last 2 hours.</p>';
+  const H = sit.cells[sel], r = H[idx], s = new Date(idx * STEP * 1000).toISOString().slice(11, 19);
+  $('clock').textContent = 't = ' + s + ' (simulated)'; seek.value = idx;
+  const st = status(sel, idx), a = alertOf(sel, idx), b = $('cbadge');
+  $('ctag').textContent = sel; b.textContent = { ok: 'Healthy', warn: 'Watch', bad: 'Fault' }[st]; b.style.background = CSS[st];
+  const al = $('alert'), key = a ? a.cause + a.since + sel : null; al.style.display = a ? 'block' : 'none';
+  if (a && (full || key !== lastAlertKey || idx % 6 === 0)) al.innerHTML = '<h3>' + a.title + '</h3><p>' + a.why + '</p><p class="by">Evidence: ' + a.evidence + '</p><p>How sure the twin is: <span class="conf">' + Math.round(a.conf * 100) + ' %</span>' + (a.conf < 0.75 ? ' — only one signal so far, keep watching' : '') + '</p><p><b>Suggested action:</b> ' + a.action + '</p><button id="draftbtn">Draft work request</button>';
+  lastAlertKey = key; const db = $('draftbtn'); if (db) db.onclick = () => openDraft(a);
+  const tab = $('tab');
+  if (tabName === 'docs' || tabName === 'work') { if (full) tab.innerHTML = tabName === 'docs' ? DOCS : WORK; return; }
+  if (tabName === 'energy') { const kpt = r[KPT], x = r[XKWH]; tab.innerHTML = '<p><b>Energy</b> — ' + sel + '</p><p>Specific energy: <b>' + (kpt ? kpt.toFixed(3) : '—') + ' kWh per tonne</b> of feed (since the start of this run)</p><p>Extra energy above the model: <b>' + x.toFixed(1) + ' kWh</b>, about <b>USD ' + (x * 0.1).toFixed(2) + '</b> at the assumed USD 0.10/kWh.</p><p class="by">Energy is not counted as lost while a sensor fault is suspected. Over a year, a cell drawing 15 kW too much costs about USD 13,000 at this price.</p>'; return; }
+  if (full || !tab.querySelector('canvas')) tab.innerHTML = SENS.map(([k, n]) => '<div class="chart"><div class="lab"><span>' + n + '</span><b id="v_' + k + '"></b></div><canvas id="c_' + k + '"></canvas></div>').join('') + '<p class="by">Dark line: reading. Dashed: expected from the physics with no fault. Last 2 hours.</p>';
   const win = H.slice(Math.max(0, idx - 720), idx + 1);
-  for (const [k, , u] of SENS) { document.getElementById('v_' + k).textContent = r[k].toFixed(1) + ' ' + u + (r.exp[k] !== undefined ? '  (exp. ' + r.exp[k].toFixed(1) + ')' : '');
-    spark(document.getElementById('c_' + k), win.map((x) => x[k]), r.exp[k] !== undefined ? win.map((x) => x.exp[k]) : null); }
+  for (const [k, , u] of SENS) { const e = EXP[k]; $('v_' + k).textContent = r[IX[k]].toFixed(1) + ' ' + u + (e !== undefined ? '  (exp. ' + r[e].toFixed(1) + ')' : '');
+    spark($('c_' + k), win.map((x) => x[IX[k]]), e !== undefined ? win.map((x) => x[e]) : null); }
 }
+function openDraft(a) {
+  $('wr_tag').value = a.tag; $('wr_title').value = a.title + ' — ' + a.tag; $('wr_detail').value = a.why + '\n\nEvidence: ' + a.evidence + '\nTwin confidence: ' + Math.round(a.conf * 100) + ' %\nSIMULATED DATA (demo).';
+  $('wr_action').value = a.action; $('wr_pri').value = a.conf >= 0.75 ? 'High' : 'Normal'; $('wr_msg').textContent = ''; $('wr').style.display = 'flex';
+}
+$('wr_cancel').onclick = () => ($('wr').style.display = 'none');
+$('wr_save').onclick = () => ($('wr_msg').textContent = 'Draft kept on this screen only. Nothing was sent to anyone or any system. A person must review it and submit it in the maintenance system.');
 draw(true);
-const clock = new THREE.Clock(); let tick = 0;
-R.setAnimationLoop(() => { const dt = clock.getDelta(); mixer.update(dt); ctl.update(); R.render(S, cam);
-  if (playing) { acc += dt * +document.getElementById('spd').value; while (acc >= STEP) { acc -= STEP; idx = (idx + 1) % N; } if ((tick += dt) > 0.25) { tick = 0; draw(false); } } });
+const clock = new THREE.Clock(); let tick = 0, tt = 0;
+R.setAnimationLoop(() => { const dt = Math.min(0.1, clock.getDelta()); tt += dt; mixer.update(dt); animateCells(tt); ctl.update(); R.render(S, cam); L2.render(S, cam);
+  if (playing) { acc += dt * +$('spd').value; while (acc >= STEP) { acc -= STEP; idx = (idx + 1) % N; } if ((tick += dt) > 0.25) { tick = 0; draw(false); } } });
+window.__twin = { cam: (p, t) => { cam.position.set(...p); ctl.target.set(...t); ctl.update(); }, setIdx: (i) => { idx = i; draw(true); }, setSit: (i) => { sitSel.value = i; sitSel.onchange(); }, sel: (t) => { sel = t; draw(true); }, pause: () => (playing = false) };
 </script>
+
 </body>
 </html>
