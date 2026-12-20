@@ -16,6 +16,7 @@ live readings against the values the physics expects. When a fault grows, the ce
 | `sim/simulator.py` | Python plant + SCADA simulator, one reading per second, five faults |
 | `backend/detector.py` | Detector: physics expected values, 10-minute persistence, cause from the pattern, confidence, energy |
 | `backend/app.py`, `backend/db.py` | FastAPI + SQLite back end (assets, readings, documents, work_orders, alerts; spares). Read-only towards the plant |
+| `GUIDE.md` | One-page guide: what each part stands for in a real plant, and what changes with real Oracle, DocuWare, ArcGIS and SCADA |
 | `backend/test_detector.py`, `TEST_REPORT.md` | Step 3 test: each fault 20 times + healthy 20 times; true results |
 | `tools/` | Build scripts: scene generator, GLB export (need Patent2GLB), run recorder, asset encryption |
 
@@ -60,4 +61,4 @@ python3 backend/test_detector.py; MISMATCH=1 python3 backend/test_detector.py
 
 ## Status
 Steps 1–4 done: 3D model, simulator, detector + back end + test report, and the page (3D health colours, four tabs,
-alert card, draft work request, hidden trainer panel, live mode, recorded situations). Next: Step 5, the one-page guide.
+alert card, draft work request, hidden trainer panel, live mode, recorded situations). Step 5 (guide) done: see `GUIDE.md`.
