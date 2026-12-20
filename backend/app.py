@@ -11,7 +11,7 @@ S, C = D.S, D.S.C
 SPEED = float(os.environ.get('TWIN_SPEED', '60'))
 app = FastAPI(title='Flotation Digital Twin (SIMULATED DATA) — Demo by Dr. Khaled Diab')
 app.add_middleware(CORSMiddleware, allow_origins=['https://khalecl.github.io', 'http://localhost:8000'], allow_methods=['GET', 'POST'], allow_headers=['*'])
-con = db.connect(); db.seed(con, C.CELLS); lock = threading.Lock()
+con = db.connect(); db.seed(con, C.CELLS, C.MOTOR_KW); lock = threading.Lock()
 plant = S.Plant(seed=int(time.time()) % 10000); dets = {t: D.CellDetector(t) for t in C.CELLS}; state = {'speed': SPEED, 'running': True}
 
 
@@ -52,12 +52,16 @@ def asset(tag: str):
 
 
 @app.get('/api/readings/{tag}')
-def readings(tag: str, minutes: int = 120):
-    with lock: return {'banner': C.BANNER, 'rows': rows('select * from readings where tag=? and t >= ? order by t', tag, plant.t - minutes * 60)}
+def readings(tag: str, minutes: int = 120, step: int = 10):
+    with lock: return {'banner': C.BANNER, 'energy': dets[tag].energy() if tag in dets else None,
+                       'rows': rows('select * from readings where tag=? and t >= ? and t % ? = 0 order by t', tag, plant.t - minutes * 60, max(1, step))}
 
 
 @app.get('/api/alerts')
-def alerts(open_only: bool = True): return {'banner': C.BANNER, 'alerts': rows('select * from alerts' + (' where open=1' if open_only else '') + ' order by t desc')}
+def alerts(open_only: bool = True):
+    out = rows('select * from alerts' + (' where open=1' if open_only else '') + ' order by t desc')
+    for a in out: a['why'] = D.CAUSES[a['cause']][1]
+    return {'banner': C.BANNER, 'alerts': out}
 
 
 class WorkRequest(BaseModel):
@@ -80,6 +84,27 @@ def start_fault(f: Fault):
     if f.tag not in C.CELLS or f.kind not in D.CAUSES: raise HTTPException(400, 'bad tag or fault')
     with lock: plant.add_fault(f.tag, f.kind, plant.t, f.sensor)
     return {'ok': True, 'sim_time': plant.t}
+
+
+@app.get('/api/trainer/state')
+def trainer_state():
+    """Trainer only: true fault sizes inside the SIMULATOR (0..1), used to drive the 3D animation in live mode."""
+    with lock:
+        out = {}
+        for tag, kind, start, sensor in plant.plan:
+            out[tag] = {'kind': kind, 'sensor': sensor, 'sev': round(min(1, max(0, (plant.t - start) / C.FAULT_RAMP_S)), 3)}
+        return {'sim_time': plant.t, 'speed': state['speed'], 'faults': out}
+
+
+@app.post('/api/trainer/reset')
+def reset():
+    """Trainer only: clear all faults (new healthy simulated plant)."""
+    global plant
+    with lock:
+        plant = S.Plant(seed=int(time.time()) % 10000)
+        for t in C.CELLS: dets[t] = D.CellDetector(t)
+        con.execute('delete from readings'); con.execute('update alerts set open=0'); con.commit()
+    return {'ok': True}
 
 
 @app.post('/api/trainer/speed/{x}')

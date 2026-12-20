@@ -18,10 +18,10 @@ def connect():
     c = sqlite3.connect(DB, check_same_thread=False); c.row_factory = sqlite3.Row; c.executescript(SCHEMA); return c
 
 
-def seed(c, tags):
+def seed(c, tags, MOTOR_KW=45):
     if c.execute('select count(*) from assets').fetchone()[0]: return
     for i, t in enumerate(tags):
-        c.execute('insert into assets values (?,?,?,?,?,?)', (t, 'Flotation cell %d' % (i + 1), 'flotation_cell', 'DEMO line, bay %d' % (i + 1), 45, '2024-03-%02d' % (10 + i)))
+        c.execute('insert into assets values (?,?,?,?,?,?)', (t, 'Flotation cell %d' % (i + 1), 'flotation_cell', 'Line bay %d' % (i + 1), MOTOR_KW, '2024-03-%02d' % (10 + i)))
         c.executemany('insert into documents values (?,?,?,?,?,?)', [
             ('DEMO-DS-%03d' % (i + 1), t, 'Cell datasheet', 'datasheet', 'B', 'Tank, rotor, drive data (invented)'),
             ('DEMO-OM-014-%d' % (i + 1), t, 'Mechanism O&M manual', 'manual', 'C', 'Rotor, disperser, bearing housing'),

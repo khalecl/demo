@@ -36,20 +36,28 @@ must come from a server that checks who is asking.
   shrinks and turns rust-coloured; a damaged bearing glows hot; high vibration shakes the drive; a suspect sensor blinks.
 - Part labels (switch them off in the legend) show live values on the motor, rotor, bearing, sensor and level transmitter.
 
+## Trainer panel (hidden)
+Press **T** (or triple-tap the clock on a phone, or open the page with `#trainer`). It has:
+- the recorded situations (healthy and each fault), the time speed (1× to 600×), and jumps to the fault start or the first alert;
+- **live mode**: enter the HTTPS address of the back end, connect, then start or clear faults in the simulated plant
+  and watch the twin find them. Live mode needs the back end on HTTPS that allows `https://khalecl.github.io`.
+
 ## Run the back end (optional; the page does not need it)
 ```
 cd backend && pip install -r requirements.txt && uvicorn app:app --port 8000
 ```
 Endpoints: `/api/assets`, `/api/assets/{tag}`, `/api/readings/{tag}`, `/api/alerts`, `/api/work_requests/draft` (returns a draft, sends nothing),
-`/api/trainer/fault` and `/api/trainer/speed/{x}` (simulator only).
+`/api/trainer/fault`, `/api/trainer/reset`, `/api/trainer/state`, `/api/trainer/speed/{x}` (simulator only).
+To run it on the line model used by the site, point `TWIN_CONFIG` at the matching private config.
 
 ## Rebuild the assets
 ```
 python3 tools/record_run.py /tmp/run.json.gz
 python3 tools/encrypt_assets.py path/to/flotation_line.glb /tmp/run.json.gz
+python3 tools/stamp_version.py     # new asset version, so browsers fetch the new files
 python3 backend/test_detector.py; MISMATCH=1 python3 backend/test_detector.py
 ```
 
 ## Status
-Steps 1–3 done (3D model, simulator, detector + back end + test report). The page already has the alert card,
-"Draft work request" and a situation picker. Next: Step 4 polish (hidden trainer panel, live mode against the back end), Step 5 guide.
+Steps 1–4 done: 3D model, simulator, detector + back end + test report, and the page (3D health colours, four tabs,
+alert card, draft work request, hidden trainer panel, live mode, recorded situations). Next: Step 5, the one-page guide.

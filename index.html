@@ -52,6 +52,10 @@
   #wr form { background:#fff; padding:16px; border-radius:10px; width:min(520px,94vw); display:grid; gap:8px; }
   #wr label { font-size:12px; color:var(--muted); display:grid; gap:2px; } #wr input, #wr textarea, #wr select { font:inherit; padding:6px; border:1px solid var(--line); border-radius:6px; }
   #wr .row { display:flex; gap:8px; justify-content:flex-end; } #wr button.sec { background:#fff; color:#374151; }
+  #trainer { position:absolute; left:10px; top:10px; z-index:5; width:min(300px,80%); background:rgba(255,255,255,.96); border-radius:10px; padding:10px; display:none; font-size:12px; box-shadow:0 4px 16px rgba(0,0,0,.35); }
+  #trainer label { display:grid; gap:2px; margin:6px 0; color:var(--muted); } #trainer select, #trainer input { font:inherit; padding:4px; }
+  #trainer .th { display:flex; justify-content:space-between; } #trainer .row { display:flex; gap:6px; flex-wrap:wrap; } #trainer button { font:inherit; padding:4px 8px; border:1px solid #374151; border-radius:6px; background:#fff; cursor:pointer; }
+  #trainer hr { border:0; border-top:1px solid var(--line); margin:8px 0; }
   #sitbar { display:flex; gap:8px; align-items:center; padding:8px 14px; border-bottom:1px solid var(--line); font-size:12px; flex-wrap:wrap; }
   #sitbar select { font:inherit; padding:3px; }
   #legend { position:absolute; right:10px; top:10px; color:#e5e7eb; font-size:11px; background:rgba(0,0,0,.4); padding:6px 8px; border-radius:6px; line-height:1.6; }
@@ -66,14 +70,23 @@
   <div class="by" id="clock">t = 0:00:00</div>
 </header>
 <main>
-  <section id="view"><div id="load">Loading licensed demo…</div><div id="wm"><span>Demo by Dr. Khaled Diab · © 2026</span></div><div id="hint">Click a cell · zoom in to see part labels · drag to turn · movements of faults are exaggerated so you can see them</div><div id="legend"><i style="background:#16a34a"></i>Healthy<br><i style="background:#d97706"></i>Watch (twin not sure yet)<br><i style="background:#dc2626"></i>Fault<br><label><input type="checkbox" id="showlbl" checked> Part labels</label></div></section>
+  <section id="view"><div id="load">Loading licensed demo…</div><div id="wm"><span>Demo by Dr. Khaled Diab · © 2026</span></div><div id="hint">Click a cell · zoom in to see part labels · drag to turn · movements of faults are exaggerated so you can see them</div><div id="trainer"><div class="th"><b>Trainer panel</b><span class="by">press T to hide</span></div>
+  <label>Situation (recorded)<select id="sit"></select></label>
+  <label>Time speed<select id="spd"><option value="1">1× real time</option><option value="10">10×</option><option value="60" selected>60× (1 min per s)</option><option value="300">300×</option><option value="600">600×</option></select></label>
+  <div class="row"><button id="j_fault">Jump to fault start</button><button id="j_alert">Jump to first alert</button></div>
+  <hr><b>Live mode</b> <span class="by">(Python back end, HTTPS)</span>
+  <label>Back-end address<input id="api" placeholder="https://your-server/twin"></label>
+  <div class="row"><button id="connect">Connect</button><button id="disconnect" disabled>Back to replay</button></div>
+  <div id="livebox" style="display:none"><label>Cell<select id="lf_tag"></select></label><label>Fault<select id="lf_kind"><option value="salt">Salt build-up</option><option value="wear">Rotor wear</option><option value="belt">Belt slip</option><option value="bearing">Bearing damage</option><option value="sensor_frozen">Frozen vibration sensor</option><option value="sensor_drift">Power sensor drift</option></select></label>
+  <div class="row"><button id="lf_start">Start fault</button><button id="lf_reset">Clear all faults</button></div></div>
+  <div id="livemsg" class="by"></div></div>
+  <div id="legend"><i style="background:#16a34a"></i>Healthy<br><i style="background:#d97706"></i>Watch (twin not sure yet)<br><i style="background:#dc2626"></i>Fault<br><label><input type="checkbox" id="showlbl" checked> Part labels</label></div></section>
   <aside>
-    <div id="sitbar"><b>Situation</b><select id="sit"></select><span class="by">(trainer: pick what happens in the simulated plant)</span></div>
     <div class="cellhead"><b id="ctag">DEMO-FC-02</b><span class="badge" id="cbadge" style="background:var(--green)">Healthy</span></div>
     <div id="alert"></div>
     <nav><button class="on" data-t="live">Live</button><button data-t="docs">Documents</button><button data-t="work">Work history</button><button data-t="energy">Energy</button></nav>
     <div id="tab"></div>
-    <div class="bar"><button id="play">⏸</button><span>speed</span><select id="spd"><option>10</option><option selected>60</option><option>300</option></select><input type="range" id="seek" min="0" value="0"></div>
+    <div class="bar"><button id="play">⏸</button><span id="mode">replay</span><input type="range" id="seek" min="0" value="0"></div>
   </aside>
 </main>
 <footer>© 2026 Dr. Khaled Diab · All rights reserved · Licensed demo — runs only at khalecl.github.io/demo</footer>
@@ -117,7 +130,7 @@ const ctl = new OrbitControls(cam, R.domElement); ctl.target.set(0, 2.2, 0); ctl
 const size = () => { const w = view.clientWidth, h = view.clientHeight; R.setSize(w, h, false); L2.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); };
 addEventListener('resize', size); size();
 
-const [glb, runBuf] = await Promise.all([open('assets/model.bin'), open('assets/run.bin')]);
+const [glb, runBuf] = await Promise.all([open('assets/model.bin?v=ce02653eab'), open('assets/run.bin?v=ce02653eab')]);
 const run = JSON.parse(await gunzip(runBuf));
 $('load').remove();
 const gltf = await new Promise((ok, no) => new GLTFLoader().parse(glb, '', ok, no));
@@ -180,7 +193,7 @@ R.domElement.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.cl
 const K = run.keys, IX = Object.fromEntries(K.map((k, i) => [k, i])), EXP = { motor_kw: 6, rotor_rpm: 7, bearing_c: 8, vib_mm_s: 9 }, AI = 10, SEV = 11, KPT = 12, XKWH = 13;
 const sitSel = $('sit'); run.situations.forEach((s, i) => sitSel.add(new Option(s.name + (s.tag ? ' — ' + s.tag : ''), i)));
 let sit = run.situations[1]; sitSel.value = 1;
-let N = sit.cells[TAGS[0]].length, idx = 0, acc = 0, playing = true; const STEP = run.step_s, seek = $('seek'); seek.max = N - 1;
+let N = sit.cells[TAGS[0]].length, idx = 0, acc = 0, playing = true, live = null; const STEP = run.step_s, seek = $('seek'); seek.max = N - 1;
 sitSel.onchange = () => { sit = run.situations[+sitSel.value]; idx = 0; if (sit.tag) sel = sit.tag; draw(true); };
 seek.oninput = () => { idx = +seek.value; draw(true); };
 $('play').onclick = (e) => { playing = !playing; e.target.textContent = playing ? '⏸' : '▶'; };
@@ -258,10 +271,46 @@ function openDraft(a) {
 }
 $('wr_cancel').onclick = () => ($('wr').style.display = 'none');
 $('wr_save').onclick = () => ($('wr_msg').textContent = 'Draft kept on this screen only. Nothing was sent to anyone or any system. A person must review it and submit it in the maintenance system.');
+
+// ---------- hidden trainer panel (press T, or open the page with #trainer) ----------
+const trainer = $('trainer'); const togg = () => (trainer.style.display = trainer.style.display === 'block' ? 'none' : 'block');
+addEventListener('keydown', (e) => { if ((e.key === 't' || e.key === 'T') && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) togg(); });
+if (location.hash === '#trainer') trainer.style.display = 'block';
+let taps = []; $('clock').addEventListener('click', () => { const n = Date.now(); taps = taps.filter((x) => n - x < 900).concat(n); if (taps.length >= 3) { taps = []; togg(); } });   /* phones: triple-tap the clock */
+$('j_fault').onclick = () => { idx = Math.min(N - 1, Math.round((sit.start_s || 0) / STEP)); draw(true); };
+$('j_alert').onclick = () => { const a = sit.alerts[0]; if (a) { idx = Math.min(N - 1, Math.round(a.since / STEP)); sel = a.tag; } draw(true); };
+// ---------- live mode: poll the Python back end (it plays the plant + SCADA and runs the detector) ----------
+live = null;
+const api = (path, opt) => fetch(live.url + path, opt).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+async function poll() {
+  if (!live) return;
+  try {
+    const [al, st] = await Promise.all([api('/api/alerts'), api('/api/trainer/state')]); const cells = {}, alerts = [];
+    for (const t of TAGS) {
+      const d = await api('/api/readings/' + encodeURIComponent(t) + '?minutes=120&step=10'), a = al.alerts.find((x) => x.tag === t), f = st.faults[t];
+      let ai = null; if (a) { alerts.push({ tag: t, cause: a.cause, title: a.title, why: a.why, action: a.action, evidence: a.evidence, conf: a.confidence, since: a.t, sensor: a.cause === 'sensor_frozen' ? (f && f.sensor) : null }); ai = alerts.length - 1; }
+      const en = d.energy || {};
+      cells[t] = d.rows.map((r) => [r.motor_kw, r.rotor_rpm, r.bearing_c, r.vib_mm_s, r.level_pct, r.feed_tph, r.exp_motor_kw, r.exp_rotor_rpm, r.exp_bearing_c, r.exp_vib_mm_s,
+        ai !== null && r.t >= alerts[ai].since ? ai : null, f ? f.sev : 0, en.kwh_per_t || null, en.extra_kwh || 0]);
+    }
+    const fk = Object.entries(st.faults)[0];
+    if (TAGS.every((t) => cells[t].length)) { sit = { id: 'live', name: 'Live', tag: fk ? fk[0] : null, kind: fk ? fk[1].kind : null, sensor: fk ? fk[1].sensor : null, cells, alerts };
+      N = cells[TAGS[0]].length; idx = N - 1; seek.max = N - 1; draw(false); }
+    $('livemsg').textContent = 'Live: simulated plant time ' + new Date(st.sim_time * 1000).toISOString().slice(11, 19) + ', speed ' + st.speed + '×' + (fk ? ', fault: ' + fk[1].kind + ' on ' + fk[0] + ' (' + Math.round(fk[1].sev * 100) + ' % grown)' : '');
+  } catch (e) { $('livemsg').textContent = 'Cannot reach the back end (' + e.message + '). Live mode needs an HTTPS address that allows this site.'; }
+  live && (live.timer = setTimeout(poll, 2000));
+}
+$('connect').onclick = async () => { const url = $('api').value.trim().replace(/\/$/, ''); if (!/^https:\/\//.test(url)) { $('livemsg').textContent = 'Use an https:// address (the site is HTTPS).'; return; }
+  live = { url }; playing = false; $('mode').textContent = 'LIVE'; $('connect').disabled = true; $('disconnect').disabled = false; $('livebox').style.display = 'block';
+  $('lf_tag').innerHTML = TAGS.map((t) => '<option>' + t + '</option>').join(''); try { await api('/api/trainer/speed/' + $('spd').value, { method: 'POST' }); } catch (e) {} poll(); };
+$('disconnect').onclick = () => { clearTimeout(live && live.timer); live = null; $('mode').textContent = 'replay'; $('connect').disabled = false; $('disconnect').disabled = true; $('livebox').style.display = 'none'; sitSel.onchange(); playing = true; };
+$('spd').onchange = () => { if (live) api('/api/trainer/speed/' + $('spd').value, { method: 'POST' }).catch(() => {}); };
+$('lf_start').onclick = () => api('/api/trainer/fault', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tag: $('lf_tag').value, kind: $('lf_kind').value, sensor: $('lf_kind').value === 'sensor_frozen' ? 'vib_mm_s' : 'motor_kw' }) }).then(() => { sel = $('lf_tag').value; });
+$('lf_reset').onclick = () => api('/api/trainer/reset', { method: 'POST' });
 draw(true);
 const clock = new THREE.Clock(); let tick = 0, tt = 0;
 R.setAnimationLoop(() => { const dt = Math.min(0.1, clock.getDelta()); tt += dt; mixer.update(dt); animateCells(tt); ctl.update(); R.render(S, cam); L2.render(S, cam);
-  if (playing) { acc += dt * +$('spd').value; while (acc >= STEP) { acc -= STEP; idx = (idx + 1) % N; } if ((tick += dt) > 0.25) { tick = 0; draw(false); } } });
+  if (playing && !live) { acc += dt * +$('spd').value; while (acc >= STEP) { acc -= STEP; idx = (idx + 1) % N; } if ((tick += dt) > 0.25) { tick = 0; draw(false); } } });
 window.__twin = { cam: (p, t) => { cam.position.set(...p); ctl.target.set(...t); ctl.update(); }, setIdx: (i) => { idx = i; draw(true); }, setSit: (i) => { sitSel.value = i; sitSel.onchange(); }, sel: (t) => { sel = t; draw(true); }, pause: () => (playing = false) };
 </script>
 
