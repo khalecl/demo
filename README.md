@@ -3,16 +3,16 @@
 
 **SIMULATED DATA. Proprietary. Licensed to run only at https://khalecl.github.io/demo/.**
 
-A plant engineer opens the page, sees three flotation cells (DEMO-FC-01…03) in 3D, clicks one, and sees its
+A plant engineer opens the page, sees a line of three self-aerating flotation cells in 3D, clicks one, and sees its
 live readings against the values the physics expects. When a fault grows, the cell turns amber, then red.
 
 ## What is in the repo
 | Path | What it is |
 |---|---|
 | `index.html` | The page: 3D view, Live / Documents / Work history / Energy tabs, replay controls |
-| `assets/model.bin` | 3D model (GLB), encrypted |
+| `assets/model.bin` | 3D model of the line (GLB), encrypted |
 | `assets/run.bin` | Seven recorded 4-hour situations (healthy + each fault) with the detector's alerts, encrypted |
-| `sim/config.py` | Every assumed number, each marked ASSUMED |
+| `sim/config.py` | Generic set of assumed numbers, each marked ASSUMED. The site's recorded situations were made with a private config (`TWIN_CONFIG=...`) that is not in this repo |
 | `sim/simulator.py` | Python plant + SCADA simulator, one reading per second, five faults |
 | `backend/detector.py` | Detector: physics expected values, 10-minute persistence, cause from the pattern, confidence, energy |
 | `backend/app.py`, `backend/db.py` | FastAPI + SQLite back end (assets, readings, documents, work_orders, alerts; spares). Read-only towards the plant |

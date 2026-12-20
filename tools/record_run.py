@@ -6,12 +6,16 @@ import json, sys, os, gzip
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'backend'))
 import detector as D
 S = D.S; S.C.FAULT_RAMP_S = 5400
-SITS = [('healthy', 'Healthy line', None, None, None), ('salt', 'Salt build-up on the rotor', 'DEMO-FC-02', 'salt', None),
-        ('wear', 'Rotor wear', 'DEMO-FC-01', 'wear', None), ('belt', 'Belt slip', 'DEMO-FC-03', 'belt', None),
-        ('bearing', 'Bearing damage', 'DEMO-FC-02', 'bearing', None), ('frozen', 'Frozen vibration sensor', 'DEMO-FC-01', 'sensor_frozen', 'vib_mm_s'),
-        ('drift', 'Power sensor drift', 'DEMO-FC-03', 'sensor_drift', 'motor_kw')]
+SITS = [('healthy', 'Healthy line', None, None, None), ('salt', 'Salt build-up on the rotor', 1, 'salt', None),
+        ('wear', 'Rotor wear', 0, 'wear', None), ('belt', 'Belt slip', 2, 'belt', None),
+        ('bearing', 'Bearing damage', 1, 'bearing', None), ('frozen', 'Frozen vibration sensor', 0, 'sensor_frozen', 'vib_mm_s'),
+        ('drift', 'Power sensor drift', 2, 'sensor_drift', 'motor_kw')]
+SITS = [(a, b, S.C.CELLS[c] if c is not None else None, d, e) for a, b, c, d, e in SITS]
+CFG = S.C
+MECH = dict(zip(CFG.CELLS, getattr(CFG, 'MECHS', [t + '' for t in CFG.CELLS])))
 K = ['motor_kw', 'rotor_rpm', 'bearing_c', 'vib_mm_s', 'level_pct', 'feed_tph']
-out = {'banner': 'SIMULATED DATA', 'step_s': 10, 'tags': S.C.CELLS, 'keys': K, 'causes': {k: list(v) for k, v in D.CAUSES.items()}, 'situations': []}
+out = {'banner': 'SIMULATED DATA', 'step_s': 10, 'tags': S.C.CELLS, 'mech': MECH, 'title': getattr(CFG, 'EQUIPMENT', 'Flotation cell line') + ' — ' + ', '.join(S.C.CELLS),
+       'feed_box': getattr(CFG, 'CONNECTION_BOX', 'DEMO-FEED'), 'disch_box': getattr(CFG, 'DISCHARGE_BOX', 'DEMO-DISCH'), 'nominal_kw': CFG.MOTOR_KW, 'keys': K, 'causes': {k: list(v) for k, v in D.CAUSES.items()}, 'situations': []}
 for sid, name, tag, kind, sensor in SITS:
     p = S.Plant(seed=11 + len(out['situations'])); start = 600
     if kind: p.add_fault(tag, kind, start, sensor)

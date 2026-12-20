@@ -62,11 +62,11 @@
 <body oncontextmenu="return false">
 <div id="sim">SIMULATED DATA — NOT A REAL PLANT</div>
 <header>
-  <div><h1>Flotation Digital Twin — cell line DEMO-FC-01…03</h1><div class="by">Demo by Dr. Khaled Diab · Proprietary demonstration</div></div>
+  <div><h1 id="title">Flotation Digital Twin</h1><div class="by">Demo by Dr. Khaled Diab · Proprietary demonstration</div></div>
   <div class="by" id="clock">t = 0:00:00</div>
 </header>
 <main>
-  <section id="view"><div id="load">Loading licensed demo…</div><div id="wm"><span>Demo by Dr. Khaled Diab · © 2026</span></div><div id="hint">Click a cell · drag to turn · pinch or wheel to zoom · movements of faults are exaggerated so you can see them</div><div id="legend"><i style="background:#16a34a"></i>Healthy<br><i style="background:#d97706"></i>Watch (twin not sure yet)<br><i style="background:#dc2626"></i>Fault<br><label><input type="checkbox" id="showlbl" checked> Part labels</label></div></section>
+  <section id="view"><div id="load">Loading licensed demo…</div><div id="wm"><span>Demo by Dr. Khaled Diab · © 2026</span></div><div id="hint">Click a cell · zoom in to see part labels · drag to turn · movements of faults are exaggerated so you can see them</div><div id="legend"><i style="background:#16a34a"></i>Healthy<br><i style="background:#d97706"></i>Watch (twin not sure yet)<br><i style="background:#dc2626"></i>Fault<br><label><input type="checkbox" id="showlbl" checked> Part labels</label></div></section>
   <aside>
     <div id="sitbar"><b>Situation</b><select id="sit"></select><span class="by">(trainer: pick what happens in the simulated plant)</span></div>
     <div class="cellhead"><b id="ctag">DEMO-FC-02</b><span class="badge" id="cbadge" style="background:var(--green)">Healthy</span></div>
@@ -112,7 +112,7 @@ const R = new THREE.WebGLRenderer({ antialias: true }); R.setPixelRatio(Math.min
 const L2 = new CSS2DRenderer(); L2.domElement.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1'; view.appendChild(L2.domElement);
 const S = new THREE.Scene(); S.background = new THREE.Color(0x1f2937);
 S.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.1)); const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(8, 14, 10); S.add(sun);
-const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 200); cam.position.set(11, 9, 16);
+const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 200); cam.position.set(12, 10, 17);
 const ctl = new OrbitControls(cam, R.domElement); ctl.target.set(0, 2.2, 0); ctl.enableDamping = true;
 const size = () => { const w = view.clientWidth, h = view.clientHeight; R.setSize(w, h, false); L2.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); };
 addEventListener('resize', size); size();
@@ -123,11 +123,14 @@ $('load').remove();
 const gltf = await new Promise((ok, no) => new GLTFLoader().parse(glb, '', ok, no));
 const M = gltf.scene; S.add(M);
 const node = (n) => M.getObjectByName(n) || M.getObjectByName(n.replace('/', ''));   // three.js strips '/' from node names
-const TAGS = run.tags;
+const TAGS = run.tags, MECH = run.mech || {}, OWNER = {}; TAGS.forEach((t) => { OWNER[t] = t; if (MECH[t]) OWNER[MECH[t]] = t; });
+const mech = (t) => MECH[t] || t; $('title').textContent = 'Flotation Digital Twin — ' + (run.title || TAGS.join(', '));
+const ALL = Object.keys(OWNER).sort((a, b) => b.length - a.length);
+const tagIn = (name) => { for (const k of ALL) if (name && name.startsWith(k)) return [OWNER[k], name.slice(k.length)]; return null; };
 
 // ---------- animation: one clip per cell for the rotor side and one for the motor side ----------
 const mixer = new THREE.AnimationMixer(M), groups = {};
-const ownerOf = (o) => { let tag = null, side = 'misc'; for (let x = o; x; x = x.parent) { const m = /^(DEMO-FC-0\d)(rotor|shaft|belt|motor)?$/.exec(x.name || ''); if (m) { tag = m[1]; side = m[2] === 'belt' || m[2] === 'motor' ? 'drive' : 'rotor'; break; } }
+const ownerOf = (o) => { let tag = null, side = 'misc'; for (let x = o; x; x = x.parent) { const m = tagIn(x.name); if (m && /^(rotor|shaft|belt|motor|)$/.test(m[1])) { tag = m[0]; side = m[1] === 'belt' || m[1] === 'motor' ? 'drive' : 'rotor'; break; } }
   if (/driven_pulley/.test(o.name)) side = 'rotor'; return tag ? tag + ':' + side : 'misc'; };
 gltf.animations.forEach((clip) => clip.tracks.forEach((tr) => { const nn = THREE.PropertyBinding.parseTrackName(tr.name).nodeName, o = M.getObjectByName(nn); const g = o ? ownerOf(o) : 'misc'; (groups[g] ||= []).push(tr); }));
 const actions = {}; for (const [g, tr] of Object.entries(groups)) { const a = mixer.clipAction(new THREE.AnimationClip(g, gltf.animations[0].duration, tr)); a.play(); actions[g] = a; }
@@ -137,8 +140,8 @@ const C = {};
 const cloneMats = (root) => { const ms = []; root && root.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.userData.base = o.material.color.clone(); ms.push(o.material); } }); return ms; };
 const saltMat = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 1 });
 for (const t of TAGS) {
-  const c = (C[t] = { tank: cloneMats(node(t + '/tank')), rotor: node(t + '/rotor'), bearing: cloneMats(node(t + '/bearing')), belt: cloneMats(node(t + '/belt')),
-    shake: [t + '/support', t + '/bearing', t + '/motor', t + '/belt', t + '/bearing_sensor'].map(node).filter(Boolean) });
+  const g = mech(t), c = (C[t] = { tank: cloneMats(node(t + '/tank')), rotor: node(g + '/rotor'), bearing: cloneMats(node(g + '/bearing')), belt: cloneMats(node(g + '/belt')),
+    shake: [g + '/support', g + '/frame', g + '/bearing', g + '/motor', g + '/belt', g + '/guard', g + '/bearing_sensor'].map(node).filter(Boolean) });
   c.shake.forEach((o) => (o.userData.p0 = o.position.clone()));
   c.rotorMats = cloneMats(c.rotor); c.rotorS0 = c.rotor.scale.clone();
   // salt crust: lumps on the rotor that appear one by one as the fault grows
@@ -146,6 +149,10 @@ for (const t of TAGS) {
   const bb = new THREE.Box3().setFromObject(c.rotor), sz = bb.getSize(new THREE.Vector3()), Rr = Math.max(sz.x, sz.z) / 2 / c.rotor.getWorldScale(new THREE.Vector3()).x;
   for (let i = 0; i < 160; i++) { const a = Math.random() * Math.PI * 2, r = Rr * (0.55 + Math.random() * 0.5), y = (Math.random() - 0.5) * sz.y * 0.95;
     const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.025 + Math.random() * 0.035, 0), saltMat); m.position.set(r * Math.cos(a), y, r * Math.sin(a)); m.userData.at = Math.random(); m.visible = false; crust.add(m); c.lumps.push(m); }
+  // the client rotor sits inside a perforated disperser: crust also builds on the disperser and hood, where it can be seen
+  for (const part of [node(g + '/disperser'), node(g + '/hood')].filter(Boolean)) { const b2 = new THREE.Box3().setFromObject(part), s2 = b2.getSize(new THREE.Vector3()), c2 = b2.getCenter(new THREE.Vector3()), R2 = Math.max(s2.x, s2.z) / 2;
+    for (let i = 0; i < 140; i++) { const a = Math.random() * Math.PI * 2, f = Math.random(), y = b2.min.y + f * s2.y, rr = part.name.endsWith('hood') ? R2 * (1 - 0.5 * f) : R2; const w = new THREE.Vector3(c2.x + (rr + 0.01) * Math.cos(a), y, c2.z + (rr + 0.01) * Math.sin(a));
+      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.03 + Math.random() * 0.04, 0), saltMat); part.worldToLocal(w); m.position.copy(w); m.userData.at = Math.random(); m.visible = false; part.add(m); c.lumps.push(m); } }
 }
 
 // ---------- labels ----------
@@ -153,24 +160,21 @@ const mkLabel = (html, cls, obj, dy, always) => { const d = document.createEleme
   const bb = new THREE.Box3().setFromObject(obj), top = new THREE.Vector3((bb.min.x + bb.max.x) / 2, bb.max.y + (dy || 0), (bb.min.z + bb.max.z) / 2); obj.worldToLocal(top); L.position.copy(top); obj.add(L); L.userData.always = always; return L; };
 const LBL = {};
 for (const t of TAGS) {
-  const c = C[t]; c.head = mkLabel(t, 'cl', node(t), 0.4, true);
-  c.parts = {
-    motor: mkLabel('Motor', 'lbl', node(t + '/motor'), 0.1), belt: mkLabel('V-belt drive', 'lbl', node(t + '/belt'), 0.15),
-    bearing: mkLabel('Bearing housing', 'lbl', node(t + '/bearing'), -0.5), sensor: mkLabel('Bearing sensor', 'lbl', node(t + '/bearing_sensor'), -0.35),
-    rotor: mkLabel('Rotor', 'lbl', c.rotor, -0.1), stator: mkLabel('Stator (perforated ring)', 'lbl', node(t + '/stator'), -0.75),
-    launder: mkLabel('Froth launder', 'lbl', node(t + '/launder'), 0.05), pulp: mkLabel('Pulp + froth', 'lbl', node(t + '/pulp'), -1.0),
-    level: mkLabel('Level transmitter', 'lbl', node(t + '/level'), 0.05) };
+  const c = C[t], g = mech(t), opt = (key, html, n, dy) => { const o = node(n); if (o) c.parts[key] = mkLabel(html, 'lbl', o, dy); };
+  c.head = mkLabel(t, 'cl', node(g) || node(t), 0.35, true); c.parts = {};
+  opt('motor', 'Motor', g + '/motor', 0.1); opt('belt', 'V-belt drive (under the guard)', g + '/belt', 0.3); opt('bearing', 'Bearing housing', g + '/bearing', -0.6); opt('sensor', 'Bearing sensor', g + '/bearing_sensor', -0.2);
+  c.parts.rotor = mkLabel('Rotor', 'lbl', c.rotor, -0.32); opt('stator', 'Disperser (perforated)', g + '/disperser', -0.12); opt('hood', 'Disperser hood', g + '/hood', 0.08); opt('standpipe', 'Standpipe (air drawn in)', g + '/standpipe', 0.15);
+  opt('fb', 'False bottom + draft tube', t + '/false_bottom', -1.2); opt('launder', 'Froth launder', t + '/launder', 0.05); opt('pulp', 'Pulp + froth', t + '/pulp', -0.9); opt('level', 'Level transmitter', t + '/level', 0.05);
 }
-LBL.feed = mkLabel('Feed box <small>pulp in</small>', 'lbl', node('DEMO-FEED'), 0.1, true);
-LBL.disch = mkLabel('Discharge box <small>dart valve sets the level</small>', 'lbl', node('DEMO-DISCH'), 0.6, true);
-LBL.plc = mkLabel('PLC panel <small>(source of the readings)</small>', 'lbl', node('DEMO-PLC-01'), 0.1, true);
+[[run.feed_box || 'DEMO-FEED', (run.feed_box || 'Feed box') + ' <small>connection box · pulp in, dart valves</small>'], [run.disch_box || 'DEMO-DISCH', (run.disch_box || 'Discharge box') + ' <small>dart valves set the level</small>'], ['DEMO-PLC-01', 'PLC panel <small>(source of the readings)</small>']]
+  .forEach(([n, h]) => { const o = node(n); if (o) LBL[n] = mkLabel(h, 'lbl', o, 0.6, true); });
 
 // ---------- picking ----------
-const ray = new THREE.Raycaster(), m2 = new THREE.Vector2(); let sel = 'DEMO-FC-02', down = null;
+const ray = new THREE.Raycaster(), m2 = new THREE.Vector2(); let sel = run.situations[1].tag || TAGS[1], down = null;
 R.domElement.addEventListener('pointerdown', (e) => (down = [e.clientX, e.clientY]));
 R.domElement.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const r = R.domElement.getBoundingClientRect();
   m2.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(m2, cam);
-  for (const h of ray.intersectObjects(M.children, true)) { for (let o = h.object; o; o = o.parent) { const m = /^(DEMO-FC-0\d)/.exec(o.name || ''); if (m) { sel = m[1]; draw(true); return; } } } });
+  for (const h of ray.intersectObjects(M.children, true)) { for (let o = h.object; o; o = o.parent) { const m = tagIn(o.name); if (m) { sel = m[0]; draw(true); return; } } } });
 
 // ---------- data ----------
 const K = run.keys, IX = Object.fromEntries(K.map((k, i) => [k, i])), EXP = { motor_kw: 6, rotor_rpm: 7, bearing_c: 8, vib_mm_s: 9 }, AI = 10, SEV = 11, KPT = 12, XKWH = 13;
@@ -184,7 +188,7 @@ $('showlbl').onchange = () => draw(true);
 const alertOf = (t, i) => { const a = sit.cells[t][i][AI]; return a === null ? null : sit.alerts[a]; };
 const status = (t, i) => { const a = alertOf(t, i); return !a ? 'ok' : a.conf < 0.75 ? 'warn' : 'bad'; };
 const COL = { ok: 0x16a34a, warn: 0xd97706, bad: 0xdc2626 }, CSS = { ok: '#16a34a', warn: '#d97706', bad: '#dc2626' };
-const SENSOR_NODE = { vib_mm_s: 'sensor', bearing_c: 'sensor', motor_kw: 'motor', rotor_rpm: 'rotor', level_pct: 'level', feed_tph: 'level' };
+const SENSOR_NODE = { vib_mm_s: 'sensor', bearing_c: 'sensor', motor_kw: 'motor', rotor_rpm: 'rotor', level_pct: 'level', feed_tph: 'level' };   // falls back to the bearing sensor or motor when a cell has no such instrument
 
 function animateCells(time) {
   for (const t of TAGS) {
@@ -208,15 +212,15 @@ function animateCells(time) {
     // labels
     const title = a ? a.title : 'Healthy';
     c.head.element.style.background = CSS[st]; c.head.element.textContent = t + ' · ' + title;
-    const showParts = $('showlbl').checked && t === sel; Object.values(c.parts).forEach((L) => { L.visible = showParts; L.element.classList.remove('blink'); });
-    const P = c.parts, f1 = (x) => x.toFixed(1);
-    P.motor.element.innerHTML = 'Motor <small>' + f1(r[IX.motor_kw]) + ' kW (model ' + f1(r[EXP.motor_kw]) + ')</small>';
+    const near = cam.position.distanceTo(new THREE.Box3().setFromObject(node(mech(t)) || node(t)).getCenter(new THREE.Vector3())) < 9.5;
+    const showParts = $('showlbl').checked && t === sel && near;   /* part labels only when zoomed in on the selected cell */ Object.values(c.parts).forEach((L) => { L.visible = showParts; L.element.classList.remove('blink'); });
+    const P = c.parts, f1 = (x) => x.toFixed(1), set = (k, h) => P[k] && (P[k].element.innerHTML = h);
+    P.motor && (P.motor.element.innerHTML = 'Motor <small>' + f1(r[IX.motor_kw]) + ' kW (model ' + f1(r[EXP.motor_kw]) + ')</small>');
     P.rotor.element.innerHTML = 'Rotor <small>' + f1(r[IX.rotor_rpm]) + ' rpm' + (kind === 'salt' && sev > 0.05 ? ' · salt crust' : kind === 'wear' && sev > 0.05 ? ' · worn' : '') + '</small>';
-    P.bearing.element.innerHTML = 'Bearing housing <small>' + f1(r[IX.bearing_c]) + ' °C</small>';
-    P.sensor.element.innerHTML = 'Bearing sensor <small>' + r[IX.vib_mm_s].toFixed(2) + ' mm/s</small>';
-    P.belt.element.innerHTML = 'V-belt drive' + (slip > 0.05 ? ' <small>· slipping</small>' : '');
-    P.level.element.innerHTML = 'Level transmitter <small>' + f1(r[IX.level_pct]) + ' %</small>';
-    if (a && a.cause.startsWith('sensor')) { const which = a.sensor || (sit.sensor || 'motor_kw'); const L = P[SENSOR_NODE[which]]; L.visible = true; L.element.classList.add('blink'); L.element.innerHTML += ' <small>· SENSOR SUSPECT</small>'; }
+    set('bearing', 'Bearing housing <small>' + f1(r[IX.bearing_c]) + ' °C</small>'); set('sensor', 'Bearing sensor <small>' + r[IX.vib_mm_s].toFixed(2) + ' mm/s</small>');
+    set('belt', 'V-belt drive (under the guard)' + (slip > 0.05 ? ' <small>· slipping</small>' : '')); set('level', 'Level transmitter <small>' + f1(r[IX.level_pct]) + ' %</small>');
+    set('stator', 'Disperser (perforated)' + (kind === 'salt' && sev > 0.05 ? ' <small>· salt crust</small>' : ''));
+    if (a && a.cause.startsWith('sensor')) { const which = a.sensor || (sit.sensor || 'motor_kw'); const L = P[SENSOR_NODE[which]] || P.sensor || P.motor; L.visible = true; L.element.classList.add('blink'); L.element.innerHTML += ' <small>· SENSOR SUSPECT</small>'; }
   }
 }
 

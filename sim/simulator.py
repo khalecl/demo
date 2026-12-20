@@ -4,7 +4,7 @@ All numbers come from config.py. Run:  python3 simulator.py --hours 4 --fault sa
 Faults: salt | wear | belt | bearing | sensor_frozen | sensor_drift  (sensor faults also take --sensor)."""
 import argparse, json, math, random, importlib.util, os
 H = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location('cfg', os.path.join(H, 'config.py')); C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
+spec = importlib.util.spec_from_file_location('cfg', os.environ.get('TWIN_CONFIG', os.path.join(H, 'config.py'))); C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 SENSORS = ['motor_kw', 'rotor_rpm', 'bearing_c', 'vib_mm_s', 'level_pct', 'feed_tph']
 RATIO = C.DRIVER_PULLEY_D / C.DRIVEN_PULLEY_D
 
