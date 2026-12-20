@@ -1,0 +1,21 @@
+Flotation Digital Twin Demo
+Copyright (c) 2026 Dr. Khaled Diab. All rights reserved.
+
+This software, the 3D models, the simulator, the recorded data and all related files
+("the Demo") are the proprietary property of Dr. Khaled Diab.
+
+The Demo is licensed for viewing only, and only at https://khalecl.github.io/demo/.
+No other licence is granted. Without prior written permission from Dr. Khaled Diab you may not:
+  - copy, host, mirror, frame or embed the Demo on any other website or system;
+  - modify, decrypt, reverse engineer or extract the models, code or data;
+  - use the Demo or any part of it in commercial work, training or presentations;
+  - remove or change any copyright notice, watermark or branding.
+
+The Demo uses simulated data only. It does not show any real plant and must not be used
+to operate, control or make decisions about any real equipment.
+
+THE DEMO IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+Third-party parts keep their own licences: three.js (MIT), loaded from a public CDN.
+
+Contact: Dr. Khaled Diab, Jeddah, Saudi Arabia.

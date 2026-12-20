@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!-- Flotation Digital Twin Demo — (c) 2026 Dr. Khaled Diab. All rights reserved. Proprietary; see LICENSE.
+     Licensed to run only at https://khalecl.github.io/demo/ -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dr. Khaled Diab">
+<meta name="copyright" content="(c) 2026 Dr. Khaled Diab. All rights reserved.">
+<meta name="robots" content="noindex, noarchive">
+<title>Flotation Digital Twin — Demo by Dr. Khaled Diab</title>
+<style>
+  :root { --ink:#374151; --muted:#6b7280; --line:#e5e7eb; --bg:#f8fafc; --green:#16a34a; --amber:#d97706; --red:#dc2626; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  #sim { background:#b91c1c; color:#fff; text-align:center; font-weight:700; letter-spacing:.08em; padding:4px; font-size:13px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; border-bottom:1px solid var(--line); background:#fff; gap:10px; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; }
+  header .by { font-size:12px; color:var(--muted); }
+  main { display:flex; height:calc(100% - 118px); }
+  #view { position:relative; flex:1.4; min-width:0; background:#1f2937; }
+  #view canvas { display:block; width:100%; height:100%; }
+  #wm { position:absolute; inset:0; pointer-events:none; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  #wm span { transform:rotate(-24deg); font-size:min(6vw,54px); font-weight:800; color:rgba(255,255,255,.07); white-space:nowrap; user-select:none; }
+  #hint { position:absolute; left:10px; bottom:10px; color:#e5e7eb; font-size:12px; background:rgba(0,0,0,.35); padding:4px 8px; border-radius:6px; }
+  aside { flex:1; min-width:300px; max-width:520px; background:#fff; border-left:1px solid var(--line); display:flex; flex-direction:column; }
+  .cellhead { padding:10px 14px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+  .badge { padding:2px 10px; border-radius:999px; color:#fff; font-weight:600; font-size:12px; }
+  nav { display:flex; border-bottom:1px solid var(--line); }
+  nav button { flex:1; padding:8px; border:0; background:none; cursor:pointer; color:var(--muted); font:inherit; border-bottom:2px solid transparent; }
+  nav button.on { color:var(--ink); border-bottom-color:var(--ink); font-weight:600; }
+  #tab { flex:1; overflow:auto; padding:10px 14px; }
+  .chart { margin-bottom:10px; }
+  .chart .lab { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); }
+  .chart .lab b { color:var(--ink); }
+  .chart canvas { width:100%; height:62px; display:block; }
+  #alert { margin:10px 14px 0; padding:10px; border-radius:8px; border:1px solid #fcd34d; background:#fffbeb; display:none; font-size:13px; }
+  .bar { display:flex; gap:8px; align-items:center; padding:8px 14px; border-top:1px solid var(--line); font-size:12px; }
+  .bar input[type=range] { flex:1; }
+  footer { height:34px; display:flex; align-items:center; justify-content:center; gap:8px; font-size:12px; color:var(--muted); border-top:1px solid var(--line); background:#fff; }
+  #lock { position:fixed; inset:0; background:#111827; color:#f9fafb; display:none; align-items:center; justify-content:center; text-align:center; padding:24px; z-index:9; }
+  #lock h2 { margin:0 0 8px; }
+  #load { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#e5e7eb; }
+  @media (max-width: 800px) { main { flex-direction:column; height:auto; } #view { height:52vh; flex:none; } aside { max-width:none; min-width:0; border-left:0; } }
+</style>
+</head>
+<body oncontextmenu="return false">
+<div id="sim">SIMULATED DATA — NOT A REAL PLANT</div>
+<header>
+  <div><h1>Flotation Digital Twin — cell line DEMO-FC-01…03</h1><div class="by">Demo by Dr. Khaled Diab · Proprietary demonstration</div></div>
+  <div class="by" id="clock">t = 0:00:00</div>
+</header>
+<main>
+  <section id="view"><div id="load">Loading licensed demo…</div><div id="wm"><span>Demo by Dr. Khaled Diab · © 2026</span></div><div id="hint">Click a cell · drag to turn · pinch or wheel to zoom</div></section>
+  <aside>
+    <div class="cellhead"><b id="ctag">DEMO-FC-02</b><span class="badge" id="cbadge" style="background:var(--green)">Healthy</span></div>
+    <div id="alert"></div>
+    <nav><button class="on" data-t="live">Live</button><button data-t="docs">Documents</button><button data-t="work">Work history</button><button data-t="energy">Energy</button></nav>
+    <div id="tab"></div>
+    <div class="bar"><button id="play">⏸</button><span>speed</span><select id="spd"><option>10</option><option selected>60</option><option>300</option></select><input type="range" id="seek" min="0" value="0"></div>
+  </aside>
+</main>
+<footer>© 2026 Dr. Khaled Diab · All rights reserved · Licensed demo — runs only at khalecl.github.io/demo</footer>
+<div id="lock"><div><h2>Licensed demo</h2><p>This Digital Twin demo is licensed to run only at<br><b>https://khalecl.github.io/demo/</b></p><p>© 2026 Dr. Khaled Diab · All rights reserved</p></div></div>
+
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="module">
+// (c) 2026 Dr. Khaled Diab. All rights reserved.
+const ORIGIN = 'https://khalecl.github.io', PATH = '/demo/';
+const lock = () => { document.getElementById('lock').style.display = 'flex'; throw new Error('Licensed demo: wrong site'); };
+if (location.origin !== ORIGIN || !location.pathname.startsWith(PATH) || window.top !== window.self) lock();
+
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// key comes from the page's own address: a copy on any other site cannot decrypt the files
+async function open(url) {
+  const raw = new Uint8Array(await (await fetch(url)).arrayBuffer());
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(location.origin + PATH), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: new TextEncoder().encode('KD-flotation-twin-2026'), iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  try { return await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12), additionalData: new TextEncoder().encode('Dr. Khaled Diab') }, key, raw.slice(12)); } catch (e) { lock(); }
+}
+
+const view = document.getElementById('view');
+const R = new THREE.WebGLRenderer({ antialias: true }); R.setPixelRatio(Math.min(2, devicePixelRatio)); view.prepend(R.domElement);
+const S = new THREE.Scene(); S.background = new THREE.Color(0x1f2937);
+S.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.1)); const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(8, 14, 10); S.add(sun);
+const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 200); cam.position.set(11, 9, 16);
+const ctl = new OrbitControls(cam, R.domElement); ctl.target.set(0, 2.2, 0); ctl.enableDamping = true;
+const size = () => { const w = view.clientWidth, h = view.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+addEventListener('resize', size); size();
+
+const [glb, runBuf] = await Promise.all([open('assets/model.bin'), open('assets/run.bin')]);
+const run = JSON.parse(new TextDecoder().decode(runBuf));
+document.getElementById('load').remove();
+const gltf = await new Promise((ok, no) => new GLTFLoader().parse(glb, '', ok, no));
+S.add(gltf.scene);
+const mixer = new THREE.AnimationMixer(gltf.scene); gltf.animations.forEach((a) => mixer.clipAction(a).play());
+
+// cells: tint the tank walls by health
+const cells = {}; run.tags.forEach((t) => { const n = gltf.scene.getObjectByName(t); const tank = gltf.scene.getObjectByName(t + '/tank') || gltf.scene.getObjectByName(t + 'tank'); const mats = [];   /* three.js strips '/' from node names */
+  tank && tank.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); mats.push(o.material); } }); cells[t] = { node: n, mats }; });
+const COL = { ok: 0x16a34a, warn: 0xd97706, bad: 0xdc2626 };
+const ray = new THREE.Raycaster(), m2 = new THREE.Vector2(); let sel = 'DEMO-FC-02', down = null;
+R.domElement.addEventListener('pointerdown', (e) => (down = [e.clientX, e.clientY]));
+R.domElement.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const r = R.domElement.getBoundingClientRect();
+  m2.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(m2, cam);
+  for (const h of ray.intersectObjects(gltf.scene.children, true)) { let o = h.object; while (o && !(o.name in cells)) o = o.parent; if (o) { sel = o.name; draw(true); break; } } });
+
+// replay
+const byTag = {}; run.rows.forEach((r) => (byTag[r.tag] ||= []).push(r)); const N = byTag[sel].length, STEP = run.step_s;
+let idx = 0, acc = 0, playing = true; const seek = document.getElementById('seek'); seek.max = N - 1;
+seek.oninput = () => { idx = +seek.value; draw(true); };
+document.getElementById('play').onclick = (e) => { playing = !playing; e.target.textContent = playing ? '⏸' : '▶'; };
+
+// preview health rule (Step 3 replaces this with the physics-based detector)
+function health(tag, i) {
+  const w = byTag[tag].slice(Math.max(0, i - 30), i + 1), mean = (f) => w.reduce((s, r) => s + f(r), 0) / w.length;
+  const dP = mean((r) => r.motor_kw / r.exp.motor_kw - 1), v = mean((r) => r.vib_mm_s), dT = mean((r) => r.bearing_c - r.exp.bearing_c);
+  if (v > 4.5 || Math.abs(dP) > 0.2 || dT > 15) return ['bad', dP, v, dT];
+  if (v > 2.8 || Math.abs(dP) > 0.08 || dT > 6) return ['warn', dP, v, dT];
+  return ['ok', dP, v, dT];
+}
+const SENS = [['motor_kw', 'Motor power', 'kW'], ['rotor_rpm', 'Rotor speed', 'rpm'], ['bearing_c', 'Bearing temperature', '°C'], ['vib_mm_s', 'Bearing vibration', 'mm/s'], ['level_pct', 'Cell level', '%'], ['feed_tph', 'Feed rate', 't/h']];
+let tabName = 'live';
+document.querySelectorAll('nav button').forEach((b) => (b.onclick = () => { document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x === b)); tabName = b.dataset.t; draw(true); }));
+const TABS = {
+  docs: '<p><b>Documents</b> (invented examples)</p><ul><li>DEMO-DS-001 Cell datasheet</li><li>DEMO-OM-014 Mechanism O&amp;M manual</li><li>DEMO-SP-220 Spare parts list</li></ul><p class="by">Connected to a document system in a real plant.</p>',
+  work: '<p><b>Work history</b> (invented examples)</p><ul><li>2026-09-14 Rotor inspected, light scale removed</li><li>2026-06-02 V-belts replaced (set of 4)</li><li>2026-02-20 Bearing regreased</li></ul>',
+  energy: '<p><b>Energy</b></p><p>kWh per tonne of feed and the cost of a fault come with Step 3.</p>' };
+function spark(cv, vals, exp, ys) {
+  const w = (cv.width = cv.clientWidth * 2), h = (cv.height = 124), c = cv.getContext('2d'); let lo = Infinity, hi = -Infinity;
+  for (const a of [vals, exp]) if (a) a.forEach((v) => { lo = Math.min(lo, v); hi = Math.max(hi, v); }); const pad = (hi - lo) * 0.15 || 1; lo -= pad; hi += pad;
+  const line = (a, col, dash) => { c.beginPath(); c.setLineDash(dash); c.strokeStyle = col; c.lineWidth = 2.4; a.forEach((v, i) => { const x = (i / (a.length - 1 || 1)) * w, y = h - ((v - lo) / (hi - lo)) * h; i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); };
+  c.fillStyle = '#f3f4f6'; c.fillRect(0, 0, w, h); if (exp) line(exp, '#9ca3af', [8, 6]); line(vals, '#374151', []);
+}
+function draw(full) {
+  const H = byTag[sel], r = H[idx], s = new Date(r.t * 1000).toISOString().slice(11, 19);
+  document.getElementById('clock').textContent = 't = ' + s + ' (simulated)'; seek.value = idx;
+  for (const t of run.tags) { const st = health(t, idx)[0]; cells[t].mats.forEach((m) => m.color.setHex(COL[st])); }
+  const [st, dP, v, dT] = health(sel, idx), b = document.getElementById('cbadge');
+  document.getElementById('ctag').textContent = sel; b.textContent = { ok: 'Healthy', warn: 'Watch', bad: 'Fault' }[st]; b.style.background = 'var(--' + { ok: 'green', warn: 'amber', bad: 'red' }[st] + ')';
+  const al = document.getElementById('alert'); al.style.display = st === 'ok' ? 'none' : 'block';
+  if (st !== 'ok') al.innerHTML = '<b>Possible ' + (dP > 0 && v > 2.5 ? 'salt build-up on the rotor' : dP < 0 && v > 2.2 ? 'rotor wear' : dT > 6 ? 'bearing damage' : 'drive problem') + '</b><br>Motor power ' + (dP * 100).toFixed(0) + ' % against expected, vibration ' + v.toFixed(1) + ' mm/s.<br><i>Preview rule. The full detector, confidence and "Draft work request" come in Steps 3–4.</i>';
+  const tab = document.getElementById('tab');
+  if (tabName !== 'live') { if (full) tab.innerHTML = TABS[tabName]; return; }
+  if (full || !tab.querySelector('canvas')) tab.innerHTML = SENS.map(([k, n, u]) => '<div class="chart"><div class="lab"><span>' + n + '</span><b id="v_' + k + '"></b></div><canvas id="c_' + k + '"></canvas></div>').join('') + '<p class="by">Dark line: reading. Dashed: expected from the physics with no fault. Last 2 hours.</p>';
+  const win = H.slice(Math.max(0, idx - 720), idx + 1);
+  for (const [k, , u] of SENS) { document.getElementById('v_' + k).textContent = r[k].toFixed(1) + ' ' + u + (r.exp[k] !== undefined ? '  (exp. ' + r.exp[k].toFixed(1) + ')' : '');
+    spark(document.getElementById('c_' + k), win.map((x) => x[k]), r.exp[k] !== undefined ? win.map((x) => x.exp[k]) : null); }
+}
+draw(true);
+const clock = new THREE.Clock(); let tick = 0;
+R.setAnimationLoop(() => { const dt = clock.getDelta(); mixer.update(dt); ctl.update(); R.render(S, cam);
+  if (playing) { acc += dt * +document.getElementById('spd').value; while (acc >= STEP) { acc -= STEP; idx = (idx + 1) % N; } if ((tick += dt) > 0.25) { tick = 0; draw(false); } } });
+</script>
+</body>
+</html>
