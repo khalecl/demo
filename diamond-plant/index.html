@@ -26,7 +26,7 @@ h2{font-size:21px;line-height:1.15;margin:8px 0 6px}h3{font-size:15px;margin:18p
 body.film{grid-template-columns:1fr}body.film aside,body.film #layers,body.film .tag,body.film #pick{display:none}
 @media(max-width:820px){body{grid-template-columns:1fr;grid-template-rows:52dvh 1fr}aside{order:2;height:auto;border:0;border-top:1px solid var(--line)}body.film{grid-template-rows:1fr}header{padding:12px 16px 8px}h1{font-size:21px}header p{display:none}.go{margin:0 16px 8px;width:calc(100% - 32px)}#layers{top:8px;right:8px;gap:4px}#layers button{padding:0 9px;font-size:13px;min-height:36px}.tag{font-size:11px;padding:1px 5px}#cap{font-size:17px}}
 .go.two{background:#dcebe5;color:var(--ink)}
-#start{z-index:5;position:absolute;inset:0;display:grid;place-items:center;background:rgba(22,36,41,.42);padding:20px;overflow:auto}#start[hidden],#hud[hidden],#info[hidden],#note[hidden],#hud [hidden]{display:none}
+#start{z-index:5;position:fixed;inset:0;display:grid;place-items:center;background:rgba(22,36,41,.5);padding:20px;overflow:auto}#start[hidden],#hud[hidden],#info[hidden],#note[hidden],#hud [hidden]{display:none}
 #start>div{width:min(560px,100%);background:var(--paper);border-radius:10px;padding:24px 26px 20px}#start h2{font-size:27px;margin:0 0 4px}#start p{margin:0 0 14px;color:var(--mute)}#start button{display:block;width:100%;text-align:left;padding:13px 16px;margin-top:8px;font-size:18px;line-height:1.25}#start button small{display:block;font:500 15px/1.35 Barlow,Arial;margin-top:2px;opacity:.85}#start .main{background:var(--act);color:#fff}
 body.walk{grid-template-columns:1fr;grid-template-rows:1fr}body.walk aside,body.walk #layers,body.walk .tag,body.walk #pick{display:none}
 #hud{position:absolute;inset:0;pointer-events:none}#hud>*{pointer-events:auto}#hud .bar{position:absolute;left:12px;right:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}#hud .bar button,#hud select{background:var(--paper);min-height:44px;font:600 15px Barlow,Arial,sans-serif;color:var(--ink);border:0;border-radius:6px;padding:0 13px}#hud .bar button[aria-pressed=true]{background:var(--act);color:#fff}#hud select:focus-visible{outline:3px solid #2f7fe0;outline-offset:2px}
@@ -36,6 +36,9 @@ body.walk{grid-template-columns:1fr;grid-template-rows:1fr}body.walk aside,body.
 #joy{position:absolute;left:24px;bottom:44px;width:128px;height:128px;border-radius:50%;background:rgba(251,252,251,.42);border:2px solid rgba(255,255,255,.7);touch-action:none;display:none;place-items:center}#knob{width:54px;height:54px;border-radius:50%;background:var(--paper)}.tch{display:none}
 @media(pointer:coarse){#joy{display:grid}.tch{display:inline}.mse{display:none}#note{bottom:184px}}
 @media(max-width:820px){#hud .bar button,#hud select{padding:0 10px;font-size:14px}#room{font-size:16px;order:-1;width:100%}.sp{display:none}#start h2{font-size:23px}}
+header,.go,[role=tablist]{flex:none}
+@media(max-width:940px) and (orientation:landscape){body:not(.film):not(.walk){grid-template-columns:290px 1fr;grid-template-rows:1fr}aside{order:0;height:100dvh}header{padding:8px 14px 6px}h1{font-size:18px}.go{margin:0 14px 6px;width:calc(100% - 28px);min-height:40px}[role=tablist]{padding:0 14px;gap:14px}}
+body:has(#start:not([hidden])) aside,body:has(#start:not([hidden])) #layers,body:has(#start:not([hidden])) .tag{display:none}body:not(.film):not(.walk):has(#start:not([hidden])){grid-template-columns:1fr;grid-template-rows:1fr}
 </style></head><body>
 <aside><header><h1 id="ttl">Diamond growing plant in 3D</h1><p>742 machines, true to the floor plan. Proof of concept and starting point for a HAZOP study.</p></header>
 <button class="go" id="walkB" disabled>Walk through the plant</button>
