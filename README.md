@@ -6,6 +6,10 @@
 A plant engineer opens the page, sees a line of three self-aerating flotation cells in 3D, clicks one, and sees its
 live readings against the values the physics expects. When a fault grows, the cell turns amber, then red.
 
+## Second demo: diamond growing plant
+`diamond-plant/` is a separate demo: https://khalecl.github.io/demo/diamond-plant/ . Walk through the plant, guided tour, HAZOP nodes, people at work.
+Plain files, no build. It loads the 3D parts, the guide and the workers from https://khalecl.github.io/patent2glb/ . It has its own `LICENSE`.
+
 ## What is in the repo
 | Path | What it is |
 |---|---|
