@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Building in 3D, (c) 2026 Dr. Khaled Diab. All rights reserved. See LICENSE. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, noarchive"><meta name="referrer" content="no-referrer">
+<title>Building in 3D, by Dr. Khaled Diab</title>
+<style>
+:root{--ink:#17262b;--mute:#55666c;--paper:#fbfcfb;--line:#d5dcdb;--act:#0f6b57;--sky:#d3dde1}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{height:100%}body{margin:0;background:var(--sky);color:var(--ink);font:500 16px/1.45 Barlow,"Segoe UI",Arial,sans-serif;display:grid;grid-template-columns:340px 1fr;overflow:hidden}
+#stage{position:relative;overflow:hidden}#stage canvas{display:block;touch-action:none}
+aside{background:var(--paper);height:100dvh;overflow:auto;padding:18px 20px;border-right:1px solid var(--line)}
+h1{font-size:24px;line-height:1.15;margin:0;user-select:none}h2{font-size:17px;margin:18px 0 6px}p{margin:6px 0;color:var(--mute);font-size:15px}
+button,input{font:600 15px Barlow,"Segoe UI",Arial,sans-serif;color:inherit;min-height:42px;border-radius:6px}button{cursor:pointer;border:0;background:#e3eae8;padding:0 14px}button:disabled{opacity:.5}
+input{border:1px solid #9fb0ae;background:#fff;padding:0 10px;width:100%}input[type=file]{padding:8px}input[type=checkbox]{width:20px;min-height:20px;vertical-align:-4px;margin:0 8px 0 0}
+:focus-visible{outline:3px solid #2f7fe0;outline-offset:2px}.go{background:var(--act);color:#fff;width:100%;margin-top:10px}
+label{display:block;font-size:14px;color:var(--mute);margin-top:8px}label.c{color:var(--ink);font-size:15px;padding:5px 0;margin:0}
+.fl{display:flex;justify-content:space-between;width:100%;margin:4px 0;align-items:center}.fl[aria-current=true]{background:var(--act);color:#fff}.fl small{font-weight:500}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.card{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;background:#fff}.card b{overflow-wrap:anywhere}
+#say{position:absolute;left:12px;bottom:12px;background:var(--paper);padding:8px 12px;border-radius:6px;font-size:15px;max-width:calc(100% - 24px)}.bad{color:#a3271b!important}
+#gate{position:fixed;inset:0;background:var(--sky);display:grid;place-items:center;padding:16px;z-index:9;overflow:auto}#gate form{background:var(--paper);padding:26px;border-radius:12px;width:min(400px,100%)}
+#card{position:absolute;right:12px;top:12px;width:min(300px,calc(100% - 24px));background:var(--paper);padding:12px 14px;border-radius:8px;font-size:15px}#card h3{margin:0 0 6px;font-size:17px;padding-right:34px}#card dl{margin:0}#card dl div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}#card dt{color:var(--mute)}#card dd{margin:0;font-weight:600;text-align:right}#card .x{position:absolute;right:6px;top:6px;min-height:36px;padding:0 11px}#card.al{outline:4px solid #c0341f}
+#demo{position:absolute;left:12px;top:12px;background:#8a5200;color:#fff;font-weight:700;padding:6px 14px;border-radius:6px;font-size:14px;white-space:nowrap}
+#pad{position:absolute;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,52px);gap:6px;touch-action:none;user-select:none}#pad button{height:52px;padding:0;font-size:18px;background:rgba(251,252,251,.92)}#pad [data-k=ArrowUp]{grid-column:2}#pad [data-k=ArrowLeft]{grid-column:1}
+#in .row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#in .row button{flex:1}#in .sy{display:grid;grid-template-columns:1fr 1fr}#in .sy button{padding:0 6px;font-size:14px}#in .on{background:var(--act);color:#fff}#in select{width:100%;min-height:42px;font:600 15px Barlow,"Segoe UI",Arial,sans-serif;border:1px solid #9fb0ae;border-radius:6px;background:#fff;padding:0 8px}
+.it{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;margin:3px 0;min-height:40px;align-items:center;font-size:14px}.it small{font-weight:500;text-align:right;color:var(--mute)}.it.al{background:#f6d9d3}.it.al small{color:#8c1f12}.it.off{background:#dcdcdc}
+@media(max-width:760px){#demo{top:auto;bottom:12px}body{grid-template-columns:1fr;grid-template-rows:56dvh 44dvh}#stage{order:-1}aside{height:auto;border:0}}
+</style></head><body>
+<aside><h1 id="title">Building in 3D</h1><p id="info"></p>
+<section id="view"><button id="whole" hidden>← Whole building</button>
+<div id="one" hidden><h2 id="oneT"></h2><div id="layers"></div><div id="in"></div></div>
+<label class="c" id="spreadL"><input type="checkbox" id="spread">Pull the floors apart</label><h2>Floors</h2><div id="list"></div></section>
+<section id="own" hidden><h2>Owner: add floors</h2><p>Choose the .glb files. Put the floor number in the file name, for example <b>floor-07.glb</b>. They appear here at once. Nothing is sent until you press Save.</p>
+<input type="file" id="files" accept=".glb" multiple aria-label="GLB files"><div id="cards"></div>
+<label>Readings of the building system (.json)<input type="file" id="bmsF" accept=".json"></label><p>To add a sensor or a meter by hand: open a floor and press “Add a point”.</p>
+<div class="g"><label>Floors in the building<input id="nF" type="number" min="1" max="200"></label><label>Floor to floor (m)<input id="pitch" type="number" step="0.01" min="2" max="12"></label></div>
+<h2>Save</h2><label>GitHub token (used once, never stored)<input id="tok" type="password" autocomplete="off"></label><p>Fine-grained token, only for the demo repository, permission Contents: read and write.</p>
+<button class="go" id="save">Encrypt and save to the site</button><button class="go" id="dl" style="background:#4a5a5e">Or download the encrypted files</button></section>
+<p style="margin-top:22px;font-size:13px">by Dr. Khaled Diab · © 2026</p></aside>
+<main id="stage"><div id="card" hidden></div><div id="demo" hidden>DEMO: simulated values</div><div id="pad" hidden><button data-k="ArrowUp" aria-label="Forward">▲</button><button data-k="ArrowLeft" aria-label="Turn left">◀</button><button data-k="ArrowDown" aria-label="Back">▼</button><button data-k="ArrowRight" aria-label="Turn right">▶</button></div><div id="say" role="status">Loading…</div></main>
+<div id="gate"><form id="gf"><h1 id="gt">Building in 3D</h1><p id="gp">This page is private. Please enter the password.</p>
+<label>Password<input id="pw" type="password" autocomplete="current-password" required></label><label id="pw2L" hidden>The same password again<input id="pw2" type="password" autocomplete="new-password"></label>
+<button class="go" id="gb">Open</button><p id="ge" class="bad" role="alert"></p></form></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="page.js"></script></body></html>
