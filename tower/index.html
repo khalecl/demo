@@ -26,7 +26,7 @@ label{display:block;font-size:14px;color:var(--mute);margin-top:8px}label.c{colo
 <aside><h1 id="title">Building in 3D</h1><p id="info"></p>
 <section id="view"><button id="whole" hidden>← Whole building</button>
 <div id="one" hidden><h2 id="oneT"></h2><div id="layers"></div><div id="in"></div></div>
-<label class="c" id="spreadL"><input type="checkbox" id="spread">Pull the floors apart</label><h2>Floors</h2><div id="list"></div></section>
+<label class="c" id="outL" hidden><input type="checkbox" id="out" checked>Show the outside of the building</label><label class="c" id="spreadL"><input type="checkbox" id="spread">Pull the floors apart</label><h2>Floors</h2><div id="list"></div></section>
 <section id="own" hidden><h2>Owner: add floors</h2><p>Choose the .glb files. Put the floor number in the file name, for example <b>floor-07.glb</b>. They appear here at once. Nothing is sent until you press Save.</p>
 <input type="file" id="files" accept=".glb" multiple aria-label="GLB files"><div id="cards"></div>
 <label>Readings of the building system (.json)<input type="file" id="bmsF" accept=".json"></label><p>To add a sensor or a meter by hand: open a floor and press “Add a point”.</p>

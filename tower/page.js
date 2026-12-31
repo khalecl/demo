@@ -7,6 +7,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { makeInside } from './inside.js';
+import { makeSkin } from './skin.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const REPO = 'khalecl/demo', BRANCH = 'main', DIR = 'tower', ITER = 600000, MINPW = 14;
 const $ = (s) => document.getElementById(s), say = (t, bad) => { $('say').textContent = t; $('say').hidden = !t; $('say').className = bad ? 'bad' : ''; };
@@ -28,11 +29,13 @@ R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = THREE.ACESFilmic
 scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture; const sun = new THREE.DirectionalLight('#fff', 1.6); sun.position.set(60, 120, 80); scene.add(sun, tower, room);
 const ctl = new OrbitControls(cam, R.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.52;
 const size = () => { const w = $('stage').clientWidth, h = $('stage').clientHeight; R.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
+if (location.hostname === 'localhost') window.dbg = { cam, ctl };
 const clean = (n) => (n || '').replace(/_/g, ' ');
 const inside = makeInside({ THREE, scene, cam, ctl, dom: R.domElement, $, say, clean, idx: () => idx, owner: () => owner });
+const skin = makeSkin(THREE, R), plain = scene.background; let fixed = null, skyMap = null;
 const clock = new THREE.Clock(); let mixer = null; R.setAnimationLoop(() => { const d = clock.getDelta(); if (mixer) mixer.update(Math.min(d, 0.1)); if (!inside.step(Math.min(d, 0.1))) ctl.update(); R.render(scene, cam); });
 const parse = (u) => new GLTFLoader().parseAsync(u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength), '');
-function look(o) { const b = new THREE.Box3(); o.updateMatrixWorld(true); o.traverse((q) => { if (q.isMesh && (clean(q.name) === 'Floor slab' || (q.parent && clean(q.parent.name) === 'Floor slab'))) b.expandByObject(q); }); if (b.isEmpty() || o === tower) b.setFromObject(o); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()), s = b.getBoundingSphere(new THREE.Sphere()).radius, d = (s / Math.sin(Math.atan(Math.tan((cam.fov * Math.PI) / 360) * Math.min(1, cam.aspect)))) * 0.95; ctl.target.copy(c); cam.position.copy(c).add(new THREE.Vector3(0.45, 0.5, 0.85).normalize().multiplyScalar(d)); cam.near = d / 500; cam.far = d * 10; cam.updateProjectionMatrix(); ctl.update(); }
+function look(o) { const skinOn = o === tower && !!fixed && fixed.visible; scene.background = skinOn ? skyMap : plain; const b = new THREE.Box3(); o.updateMatrixWorld(true); o.traverse((q) => { if (q.isMesh && (clean(q.name) === 'Floor slab' || (q.parent && clean(q.parent.name) === 'Floor slab'))) b.expandByObject(q); }); if (b.isEmpty() || o === tower) { b.makeEmpty(); o.updateMatrixWorld(true); o.traverse((q) => { if (q.isMesh && !q.userData.ground && (q.parent.visible || !fixed)) b.expandByObject(q); }); } if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()), s = b.getBoundingSphere(new THREE.Sphere()).radius, d = (s / Math.sin(Math.atan(Math.tan((cam.fov * Math.PI) / 360) * Math.min(1, cam.aspect)))) * (o === tower ? (skinOn ? 0.97 : 1.08) : 0.95); ctl.target.copy(c); cam.position.copy(c).add((skinOn ? new THREE.Vector3(0.62, 0.13, 0.78) : new THREE.Vector3(0.45, 0.5, 0.85)).normalize().multiplyScalar(d)); cam.near = d / 500; cam.far = d * 10; cam.updateProjectionMatrix(); ctl.update(); }
 function free(g) { g.traverse((o) => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach((m) => { if (m.map) m.map.dispose(); m.dispose(); }); }); g.clear(); }
 
 /* light copy of a floor for the whole-building view: slab, core and glass only */
@@ -45,35 +48,38 @@ async function makeShell(root) {
 }
 const lev = (n) => { const F = idx.floors, f = F.find((q) => q.n === n); if (f) return f.level; if (!F.length) return n * idx.pitch; const a = F.reduce((p, q) => (Math.abs(q.n - n) < Math.abs(p.n - n) ? q : p)); return a.level + (n - a.n) * idx.pitch; };
 function place() {
-  const k = $('spread').checked ? 2.6 : 1, base = Math.min(...[...idx.floors.map((f) => f.level), lev(1)]);
-  tower.children.forEach((g) => { const f = g.userData.f, n = g.userData.n; g.position.set(0, base + (lev(n) - base) * k, 0); if (f) { const [a, b, c, d] = f.box; g.children[0].position.set(-(a + c) / 2 + (f.dx || 0), 0, -(b + d) / 2 + (f.dz || 0)); } });
+  const k = $('spread').checked ? (idx.total > 14 ? 1.7 : 2.6) : 1, base = Math.min(...[...idx.floors.map((f) => f.level), lev(1)]);
+  if (fixed) fixed.visible = !$('spread').checked;
+  tower.children.forEach((g) => { if (g.userData.still) return; const f = g.userData.f, n = g.userData.n; g.position.set(0, base + (lev(n) - base) * k, 0); if (f) { const [a, b, c, d] = f.box; g.children[0].position.set(-(a + c) / 2 + (f.dx || 0), 0, -(b + d) / 2 + (f.dz || 0)); } });
 }
 function drawTower() {
   GHOST.opacity = idx.total > 14 ? 0.2 : 0.4; tower.clear(); idx.floors.forEach((f) => { const s = live.get(f.n); if (!s) return; const g = new THREE.Group(); g.userData = { f, n: f.n }; const i = new THREE.Group(); i.add(s.shell); g.add(i); tower.add(g); });
   const near = idx.floors[0]; if (near) for (let n = 1; n <= idx.total; n++) { if (idx.floors.some((f) => f.n === n)) continue; const src = idx.floors.reduce((p, q) => (Math.abs(q.n - n) < Math.abs(p.n - n) ? q : p), near), s = live.get(src.n), slab = []; if (s) s.shell.traverse((o) => { if (o.isMesh && clean(o.name) === 'Floor slab') slab.push(o); }); const g = new THREE.Group(), i = new THREE.Group(); g.userData = { n }; slab.forEach((o) => i.add(new THREE.Mesh(o.geometry, GHOST))); i.position.set(-(src.box[0] + src.box[2]) / 2 + (src.dx || 0), 0, -(src.box[1] + src.box[3]) / 2 + (src.dz || 0)); g.add(i); tower.add(g); }
-  place(); list();
+  // the real outside, if the building has one: floors with a 3D model get clear glass
+  fixed = null; if (idx.outside && $('out').checked) { tower.children.filter((g) => !g.userData.f).forEach((g) => tower.remove(g)); const B = (idx.bms || {}).floors || {}, S = skin.build(idx.outside, lev, idx.pitch, (n) => idx.floors.some((q) => q.n === n)); S.storeys.forEach((q) => { q.group.userData = { n: q.n, skin: true, go: idx.floors.some((f) => f.n === q.n) || !!B[q.n] }; tower.add(q.group); }); fixed = S.fixed; skyMap = S.sky; fixed.userData.still = true; tower.add(fixed); }
+  $('outL').hidden = !idx.outside; place(); list();
 }
 const GHOST = new THREE.MeshStandardMaterial({ color: '#f4f7f6', transparent: true, opacity: 0.4, roughness: 1, depthWrite: false });
 function list() {
   const L = $('list'); L.replaceChildren(); const B = (idx.bms || {}).floors || {}, only = Object.keys(B).map(Number).filter((n) => !idx.floors.some((q) => q.n === n)).map((n) => ({ n, level: lev(n), only: true })); idx.floors.concat(only).sort((a, b) => b.n - a.n).forEach((f) => { const al = inside.count(f.n); const b = document.createElement('button'), s = document.createElement('small'); b.className = 'fl'; b.textContent = 'Floor ' + f.n; s.textContent = (al ? al + (al > 1 ? ' alarms · ' : ' alarm · ') : '') + (f.only ? 'readings only' : (f.level >= 0 ? '+' : '') + f.level.toFixed(2) + ' m'); if (al) s.style.color = cur === f.n ? '#ffd9d3' : '#a3271b'; b.append(s); b.setAttribute('aria-current', cur === f.n); b.onclick = () => openFloor(f.n); L.append(b); });
-  $('info').textContent = idx.floors.length ? `${idx.floors.length} ${idx.total ? 'of ' + idx.total + ' ' : ''}floor${idx.floors.length > 1 || idx.total ? 's' : ''} in 3D. Choose a floor to go inside.${idx.total > idx.floors.length ? ' Pale plates: floors not added yet.' : ''}` : 'No floors yet.';
+  $('info').textContent = idx.floors.length ? `${idx.floors.length} ${idx.total ? 'of ' + idx.total + ' ' : ''}floor${idx.floors.length > 1 || idx.total ? 's' : ''} in 3D. Choose a floor to go inside.${idx.total > idx.floors.length ? (idx.outside && $('out').checked ? ' Floors with clear glass are ready to open.' : ' Pale plates: floors not added yet.') : ''}` : 'No floors yet.';
 }
-async function whole() { seq++; inside.close(); cur = null; mixer = null; free(room); tower.visible = true; $('whole').hidden = $('one').hidden = true; $('spreadL').hidden = false; list(); look(tower); say(''); }
+async function whole() { seq++; inside.close(); cur = null; mixer = null; free(room); tower.visible = true; $('whole').hidden = $('one').hidden = true; $('spreadL').hidden = false; $('outL').hidden = !idx.outside; list(); look(tower); say(''); }
 const PARTS = [['Floor, walls and glazing', 'Walls, glass and furniture', true], ['Ducts and equipment', 'Ducts and machines', false], ['Airflow', 'Air flow', true], ['Lighting cables', 'Lighting circuits', false], ['Emergency lighting cables', 'Emergency lighting circuits', false]];
 async function openFloor(n) {
-  const f = idx.floors.find((q) => q.n === n), my = ++seq; if (!f) { inside.close(); mixer = null; free(room); cur = n; tower.visible = true; $('whole').hidden = $('one').hidden = false; $('spreadL').hidden = true; $('oneT').textContent = 'Floor ' + n; $('layers').replaceChildren(); inside.open(n, null); list(); return; }
+  const f = idx.floors.find((q) => q.n === n), my = ++seq; if (!f) { inside.close(); mixer = null; free(room); cur = n; tower.visible = true; $('whole').hidden = $('one').hidden = false; $('spreadL').hidden = $('outL').hidden = true; $('oneT').textContent = 'Floor ' + n; $('layers').replaceChildren(); inside.open(n, null); list(); return; }
   inside.close(); say('Opening floor ' + n + '…');
   try {
     const s = live.get(n), u = s && s.full ? s.full : await unlock(await get(f.file)); const g = await parse(u); if (my !== seq) return;
     free(room); room.add(g.scene); tower.visible = false; cur = n; mixer = new THREE.AnimationMixer(g.scene); g.animations.filter((c) => c.name !== 'Exploded').forEach((c) => mixer.clipAction(c).play());
-    $('whole').hidden = $('one').hidden = false; $('spreadL').hidden = true; $('oneT').textContent = 'Floor ' + n; const L = $('layers'); L.replaceChildren();
+    $('whole').hidden = $('one').hidden = false; $('spreadL').hidden = $('outL').hidden = true; $('oneT').textContent = 'Floor ' + n; const L = $('layers'); L.replaceChildren();
     PARTS.forEach(([name, label, on]) => { const P = []; g.scene.traverse((o) => { if (clean(o.name).replace(/,/g, '') === name.replace(/,/g, '')) P.push(o); }); if (!P.length) return; const l = document.createElement('label'), c = document.createElement('input'); l.className = 'c'; c.type = 'checkbox'; c.checked = on; P.forEach((o) => (o.visible = on)); c.dataset.part = name; c.onchange = () => P.forEach((o) => (o.visible = c.checked)); l.append(c, label); L.append(l); });
-    inside.open(n, g.scene); list(); look(room); say('');
+    scene.background = plain; inside.open(n, g.scene); list(); look(room); say('');
   } catch (e) { if (my === seq) say('Floor ' + n + ' could not be opened: ' + e.message, true); }
 }
-$('whole').onclick = whole; $('spread').onchange = () => { place(); look(tower); };
+$('whole').onclick = whole; $('spread').onchange = () => { place(); look(tower); }; $('out').onchange = () => { drawTower(); look(tower); };
 const ray = new THREE.Raycaster(); let down = null; R.domElement.addEventListener('pointerdown', (e) => (down = [e.clientX, e.clientY]));
-R.domElement.addEventListener('pointerup', (e) => { if (!down || cur != null || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; const r = R.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), cam); for (const h of ray.intersectObject(tower, true)) { let o = h.object; while (o && !o.userData.n) o = o.parent; if (o && o.userData.f) return openFloor(o.userData.n); } });
+R.domElement.addEventListener('pointerup', (e) => { if (!down || cur != null || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; const r = R.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), cam); for (const h of ray.intersectObject(tower, true)) { let o = h.object; while (o && !o.userData.n) o = o.parent; if (o && (o.userData.f || o.userData.go)) return openFloor(o.userData.n); if (o && o.userData.skin) { say('Floor ' + o.userData.n + ' is not added yet.'); setTimeout(() => say(''), 2500); } if (idx.outside) return; } });
 /* ---------- password ---------- */
 async function start() { try { const k = await get('key.json', true); keyFile = k && JSON.parse(dec.decode(k)); if (!keyFile) $('gp').textContent = 'Nothing is published here yet.'; } catch (e) { $('ge').textContent = e.message; } }
 const ready = start();
