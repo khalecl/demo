@@ -116,5 +116,7 @@ export function makeInside({ THREE, scene, cam, ctl, dom, $, say, clean, idx, ow
     if (keys.ArrowLeft) yaw += 1.7 * d; if (keys.ArrowRight) yaw -= 1.7 * d; const f = (keys.ArrowUp ? 1 : 0) - (keys.ArrowDown ? 1 : 0), s = (keys.right ? 1 : 0) - (keys.left ? 1 : 0); if (f || s) { const v = (1.9 * d) / Math.hypot(f, s), dx = (-Math.sin(yaw) * f + Math.cos(yaw) * s) * v, dz = (-Math.cos(yaw) * f - Math.sin(yaw) * s) * v, p = cam.position, stuck = blocked(p.x, p.z); if (stuck || !blocked(p.x + dx, p.z)) p.x += dx; if (stuck || !blocked(p.x, p.z + dz)) p.z += dz; }
     cam.position.y = EYE; cam.rotation.set(pitch, yaw, 0, 'YXZ'); return true;
   }
-  return { open, close, step, count, refresh: () => n != null && panel(), _: () => ({ items, rooms, grid, walking, demo, blocked, outer }) };
+  // open the card of one unit by its name (from the list of points to check)
+  const show = (name) => { const it = items.find((i) => i.name === name); if (it) { go(it); panel(); dots(); } return !!it; };
+  return { open, close, step, count, show, refresh: () => n != null && panel(), _: () => ({ items, rooms, grid, walking, demo, blocked, outer }) };
 }
